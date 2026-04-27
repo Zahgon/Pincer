@@ -35,17 +35,8 @@ async def stage_instance_delete_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.guild.stage.StageInstance`]
         ``on_stage_instance_delete`` and a ``StageInstance``
     """
-
-    stage = StageInstance.from_dict(payload.data)
-
-    guild = self.guilds.get(stage.guild_id)
-    if guild:
-        guild.stage_instances = [
-            _stage for _stage in guild.stage_instances if _stage.id != stage.id
-        ]
-
-    return "on_stage_instance_delete", stage
+    pass
 
 
 def export() -> Coro:
-    return stage_instance_delete_middleware
+    pass

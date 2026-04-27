@@ -22,9 +22,4 @@ class _Component(APIObject):
         \\*\\*kwargs
             Attributes to modify and their values.
         """
-        copied_obj = copy(self)
-
-        for key, value in kwargs.items():
-            setattr(copied_obj, key, value)
-
-        return copied_obj
+        pass

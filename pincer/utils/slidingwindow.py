@@ -21,20 +21,4 @@ class SlidingWindow:
         -------
 
         """
-        # Reset rate limit:
-        if (time() - self.__cur_time) > self.time_unit:
-            self.__cur_time = time()
-            self.__pre_count = self.__cur_count
-            self.__cur_count = 0
-
-        # Calculate the estimated count
-        passed_time = time() - self.__cur_time
-        time_cnt = (self.time_unit - passed_time) / self.time_unit
-        est_cnt = self.__pre_count * time_cnt + self.__cur_count
-
-        # Request has passed the capacity
-        if est_cnt > self.capacity:
-            return False
-
-        self.__cur_count += 1
-        return True
+        pass

@@ -33,8 +33,8 @@ async def payload_middleware(
     Tuple[:class:`str`, :class:`~pincer.core.gateway.GatewayDispatch`]
         ``on_payload`` and a ``payload``
     """
-    return "on_payload", payload
+    pass
 
 
 def export():
-    return payload_middleware
+    pass

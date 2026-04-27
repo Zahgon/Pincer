@@ -34,12 +34,8 @@ async def thread_member_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.guild.thread.ThreadMember`]
         ``on_thread_member_update`` and an ``ThreadMember``
     """
-
-    return (
-        "on_thread_member_update",
-        ThreadMember.from_dict(payload.data),
-    )
+    pass
 
 
 def export():
-    return thread_member_update_middleware
+    pass

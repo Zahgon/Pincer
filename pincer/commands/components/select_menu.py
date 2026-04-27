@@ -95,9 +95,7 @@ class SelectMenu(_Component):
         \\*options : SelectOption
             List of options to set
         """
-        copied_obj = copy(self)
-        copied_obj.options = options
-        return copied_obj
+        pass
 
     def with_appended_options(self, *options: SelectOption) -> SelectMenu:
         """
@@ -107,6 +105,4 @@ class SelectMenu(_Component):
         \\*options : SelectOption
             List of options to append
         """
-        copied_obj = copy(self)
-        copied_obj.options += options
-        return copied_obj
+        pass

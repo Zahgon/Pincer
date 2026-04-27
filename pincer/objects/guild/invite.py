@@ -132,7 +132,7 @@ class Invite(APIObject):
 
     @property
     def link(self):
-        return f"https://discord.gg/{self.code}"
+        pass
 
     async def delete(self):
         """Delete this invite.

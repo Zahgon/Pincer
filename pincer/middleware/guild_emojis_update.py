@@ -35,15 +35,8 @@ async def guild_emojis_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.guild.GuildEmojisUpdateEvent`]
         ``on_guild_emoji_update`` and a ``GuildEmojisUpdateEvent``
     """  # noqa: E501
-
-    event = GuildEmojisUpdateEvent.from_dict(payload.data)
-    guild = self.guild.get(event.guild_id)
-
-    if guild:
-        guild.emojis = event.emojis
-
-    return ("on_guild_emojis_update", event)
+    pass
 
 
 def export() -> Coro:
-    return guild_emojis_update_middleware
+    pass

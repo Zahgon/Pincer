@@ -35,11 +35,8 @@ async def voice_state_delete_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.user.voice_state.VoiceState`]
         ``on_voice_state_delete`` and a ``VoiceState``
     """
-    return (
-        "on_voice_state_delete",
-        VoiceState.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return voice_state_delete_middleware
+    pass

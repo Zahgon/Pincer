@@ -35,11 +35,8 @@ async def voice_settings_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.VoiceSettingsUpdateEvent`]
         ``on_voice_settings_update`` and a ``VoiceSettingsUpdateEvent``
     """  # noqa: E501
-    return (
-        "on_voice_settings_update",
-        VoiceSettingsUpdateEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return voice_settings_update_middleware
+    pass

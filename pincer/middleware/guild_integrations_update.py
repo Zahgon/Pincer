@@ -35,12 +35,8 @@ async def guild_integrations_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.guild.GuildIntegrationsUpdateEvent`]
         ``on_guild_integration_update`` and a ``GuildIntegrationsUpdateEvent``
     """  # noqa: E501
-
-    return (
-        "on_guild_integrations_update",
-        GuildIntegrationsUpdateEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return guild_integrations_update_middleware
+    pass

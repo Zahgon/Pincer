@@ -91,25 +91,7 @@ class ChatCommandHandler(metaclass=Singleton):
         List[:class:`~pincer.objects.app.command.AppCommand`]
             List of commands.
         """
-        # TODO: Update if discord adds bulk get guild commands
-        guild_commands = await gather(
-            *(
-                self.client.http.get(
-                    self.__prefix
-                    + self.__get_guild.format(
-                        guild_id=guild.id if isinstance(guild, Guild) else guild
-                    )
-                )
-                for guild in self.client.guilds
-            )
-        )
-        return list(
-            map(
-                AppCommand.from_dict,
-                await self.client.http.get(self.__prefix + self.__get)
-                + [cmd for guild in guild_commands for cmd in guild],
-            )
-        )
+        pass
 
     async def remove_command(self, cmd: AppCommand):
         """|coro|
@@ -121,21 +103,7 @@ class ChatCommandHandler(metaclass=Singleton):
         cmd : :class:`~pincer.objects.app.command.AppCommand`
             What command to delete
         """
-        # TODO: Update if discord adds bulk delete commands
-        if cmd.guild_id:
-            _log.info(
-                "Removing command `%s` with guild id %d from Discord",
-                cmd.name,
-                cmd.guild_id,
-            )
-        else:
-            _log.info("Removing global command `%s` from Discord", cmd.name)
-
-        remove_endpoint = self.__delete_guild if cmd.guild_id else self.__delete
-
-        await self.client.http.delete(
-            self.__prefix + remove_endpoint.format(command=cmd)
-        )
+        pass
 
     async def add_command(self, cmd: AppCommand):
         """|coro|
@@ -147,16 +115,7 @@ class ChatCommandHandler(metaclass=Singleton):
         cmd : :class:`~pincer.objects.app.command.AppCommand`
             Command to add
         """
-        _log.info("Updated or registered command `%s` to Discord", cmd.name)
-
-        add_endpoint = self.__add
-
-        if cmd.guild_id:
-            add_endpoint = self.__add_guild.format(command=cmd)
-
-        await self.client.http.post(
-            self.__prefix + add_endpoint, data=cmd.to_dict()
-        )
+        pass
 
     async def add_commands(self, commands: List[AppCommand]):
         """|coro|
@@ -168,151 +127,25 @@ class ChatCommandHandler(metaclass=Singleton):
         commands : List[:class:`~pincer.objects.app.command.AppCommand`]
             List of command objects to add
         """
-        await gather(*map(self.add_command, commands))
+        pass
 
     @staticmethod
     def __build_local_commands():
         """Builds the commands into the format that Discord expects. See class info
         for the reasoning.
         """
-
-        # Reset the built register
-        ChatCommandHandler.built_register = {}
-
-        for cmd in ChatCommandHandler.register.values():
-
-            if cmd.sub_group:
-                # If a command has a sub_group, it must be nested 2 levels deep.
-                #
-                # command
-                #     subcommand-group
-                #         subcommand
-                #
-                # The children of the subcommand-group object are being set to include
-                # `cmd` If that subcommand-group object does not exist, it will be
-                # created here. The same goes for the top-level command.
-                #
-                # First make sure the command exists. This command will hold the
-                # subcommand-group for `cmd`.
-
-                # `key` represents the hash value for the top-level command that will
-                # hold the subcommand.
-                key = _hash_app_command_params(
-                    cmd.group.name,
-                    cmd.metadata.guild_id,
-                    AppCommandType.CHAT_INPUT,
-                    None,
-                    None,
-                )
-
-                if key not in ChatCommandHandler.built_register:
-                    ChatCommandHandler.built_register[key] = AppCommand(
-                        name=cmd.group.name,
-                        description=cmd.group.description,
-                        type=AppCommandType.CHAT_INPUT,
-                        guild_id=cmd.metadata.guild_id,
-                        options=[],
-                    )
-
-                # The top-level command now exists. A subcommand group now if placed
-                # inside the top-level command. This subcommand group will hold `cmd`.
-
-                children = ChatCommandHandler.built_register[key].options
-
-                sub_command_group = AppCommandOption(
-                    name=cmd.sub_group.name,
-                    description=cmd.sub_group.description,
-                    type=AppCommandOptionType.SUB_COMMAND_GROUP,
-                    options=[],
-                )
-
-                # This for-else makes sure that sub_command_group will hold a reference
-                # to the subcommand group that we want to modify to hold `cmd`
-
-                for cmd_in_children in children:
-                    if (
-                        cmd_in_children.name == sub_command_group.name
-                        and cmd_in_children.description
-                        == sub_command_group.description
-                        and cmd_in_children.type == sub_command_group.type
-                    ):
-                        sub_command_group = cmd_in_children
-                        break
-                else:
-                    children.append(sub_command_group)
-
-                sub_command_group.options.append(
-                    AppCommandOption(
-                        name=cmd.metadata.name,
-                        description=cmd.metadata.description,
-                        type=AppCommandOptionType.SUB_COMMAND,
-                        options=cmd.metadata.options,
-                    )
-                )
-
-                continue
-
-            if cmd.group:
-                # Any command at this point will only have one level of nesting.
-                #
-                # Command
-                #    subcommand
-                #
-                # A subcommand object is what is being generated here. If there is no
-                # top level command, it will be created here.
-
-                # `key` represents the hash value for the top-level command that will
-                # hold the subcommand.
-
-                key = _hash_app_command_params(
-                    cmd.group.name,
-                    cmd.metadata.guild_id,
-                    AppCommandOptionType.SUB_COMMAND,
-                    None,
-                    None,
-                )
-
-                if key not in ChatCommandHandler.built_register:
-                    ChatCommandHandler.built_register[key] = AppCommand(
-                        name=cmd.group.name,
-                        description=cmd.group.description,
-                        type=AppCommandOptionType.SUB_COMMAND,
-                        guild_id=cmd.metadata.guild_id,
-                        options=[],
-                    )
-
-                # No checking has to be done before appending `cmd` since it is the
-                # lowest level.
-                ChatCommandHandler.built_register[key].options.append(
-                    AppCommandOption(
-                        name=cmd.metadata.name,
-                        description=cmd.metadata.description,
-                        type=AppCommandType.CHAT_INPUT,
-                        options=cmd.metadata.options,
-                    )
-                )
-
-                continue
-
-            # All single-level commands are registered here.
-            ChatCommandHandler.built_register[
-                _hash_interactable_structure(cmd)
-            ] = cmd.metadata
+        pass
 
     @staticmethod
     def get_local_registered_commands() -> ValuesView[AppCommand]:
-        return ChatCommandHandler.built_register.values()
+        pass
 
     async def __get_existing_commands(self):
         """|coro|
 
         Get AppCommand objects for all commands registered to discord.
         """
-        try:
-            self._api_commands = await self.get_commands()
-        except ForbiddenError:
-            logging.error("Cannot retrieve slash commands, skipping...")
-            return
+        pass
 
     async def __remove_unused_commands(self):
         """|coro|
@@ -320,26 +153,7 @@ class ChatCommandHandler(metaclass=Singleton):
         Remove commands that are registered by discord but not in use
         by the current client
         """
-        local_registered_commands = self.get_local_registered_commands()
-
-        def should_be_removed(target: AppCommand) -> bool:
-            # Commands have endpoints based on their `name` amd `guild_id`. Other
-            # parameters can be updated instead of deleting and re-registering the
-            # command.
-            return all(
-                target.name != reg_cmd.name
-                and target.guild_id != reg_cmd.guild_id
-                for reg_cmd in local_registered_commands
-            )
-
-        # NOTE: Cannot be generator since it can't be consumed due to lines 743-745
-        to_remove = [*filter(should_be_removed, self._api_commands)]
-
-        await gather(*(self.remove_command(cmd) for cmd in to_remove))
-
-        self._api_commands = [
-            cmd for cmd in self._api_commands if cmd not in to_remove
-        ]
+        pass
 
     async def __add_commands(self):
         """|coro|
@@ -355,33 +169,20 @@ class ChatCommandHandler(metaclass=Singleton):
         Therefore, we don't need to use a separate loop for updating and adding
         commands.
         """
-        for command in self.get_local_registered_commands():
-            if command not in self._api_commands:
-                await self.add_command(command)
+        pass
 
     async def initialize(self):
         """|coro|
 
         Call methods of this class to refresh all app commands
         """
-        if ChatCommandHandler.has_been_initialized:
-            # Only first shard should be initialized.
-            return
-
-        ChatCommandHandler.has_been_initialized = True
-
-        self.__build_local_commands()
-        await self.__get_existing_commands()
-        await self.__remove_unused_commands()
-        await self.__add_commands()
+        pass
 
 
 def _hash_interactable_structure(
     interactable: InteractableStructure[AppCommand],
 ):
-    return _hash_app_command(
-        interactable.metadata, interactable.group, interactable.sub_group
-    )
+    pass
 
 
 def _hash_app_command(
@@ -390,9 +191,7 @@ def _hash_app_command(
     """
     See :func:`~pincer.commands.commands._hash_app_command_params` for information.
     """
-    return _hash_app_command_params(
-        command.name, command.guild_id, command.type, group, sub_group
-    )
+    pass
 
 
 def _hash_app_command_params(

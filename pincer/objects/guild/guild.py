@@ -438,18 +438,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.guild.Guild`
             The new guild object.
         """
-        data = await client.http.get(
-            f"/guilds/{_id}",
-            # Yarl don't support boolean params
-            params={"with_counts": "true" if with_counts else None},
-        )
-        channel_data = await client.http.get(f"/guilds/{_id}/channels")
-
-        data["channels"]: List[Channel] = [
-            Channel.from_dict(i) for i in (channel_data or [])
-        ]
-
-        return Guild.from_dict(data)
+        pass
 
     async def get_member(self, _id: int) -> GuildMember:
         """|coro|
@@ -465,7 +454,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.member.GuildMember`
             A GuildMember object.
         """
-        return await GuildMember.from_id(self._client, self.id, _id)
+        pass
 
     @overload
     async def modify_member(
@@ -513,14 +502,7 @@ class Guild(APIObject):
     async def modify_member(
         self, _id: int, reason=None, **kwargs
     ) -> GuildMember:
-        if kwargs.get("communication_disabled_until") is MISSING:
-            kwargs.pop("communication_disabled_until")
-        data = await self._http.patch(
-            f"guilds/{self.id}/members/{_id}",
-            data=kwargs,
-            headers={"X-Audit-Log-Reason": reason},
-        )
-        return GuildMember.from_dict(data)
+        pass
 
     @overload
     async def create_channel(
@@ -575,12 +557,7 @@ class Guild(APIObject):
         ...
 
     async def create_channel(self, *, reason: Optional[str] = None, **kwargs):
-        data = await self._http.post(
-            f"guilds/{self.id}/channels",
-            data=kwargs,
-            headers={"X-Audit-Log-Reason": reason},
-        )
-        return Channel.from_dict(data)
+        pass
 
     async def modify_channel_positions(
         self,
@@ -601,11 +578,7 @@ class Guild(APIObject):
                 - lock_permissions : Optional[:class:`bool`]
                 - parent_id : Optional[:class:`~pincer.utils.snowflake.Snowflake`]
         """
-        await self._http.patch(
-            f"guilds/{self.id}/channels",
-            data=channel,
-            headers={"X-Audit-Log-Reason": reason},
-        )
+        pass
 
     async def list_active_threads(
         self,
@@ -619,12 +592,7 @@ class Guild(APIObject):
         Generator[Union[:class:`~pincer.objects.guild.channel.PublicThread`, :class:`~pincer.objects.guild.channel.PrivateThread`]], Generator[:class:`~pincer.objects.guild.member.GuildMember`]]
             The new member object.
         """
-        data = await self._http.get(f"guilds/{self.id}/threads/active")
-
-        threads = (Channel.from_dict(channel) for channel in data["threads"])
-        members = (GuildMember.from_dict(member) for member in data["members"])
-
-        return threads, members
+        pass
 
     def list_guild_members(
         self, limit: int = 1, after: int = 0
@@ -644,14 +612,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.member.GuildMember`
             the guild member object that is in the guild
         """
-
-        return APIDataGen(
-            GuildMember,
-            self._http.get(
-                f"guilds/{self.id}/members",
-                params={"limit": limit, "after": after},
-            ),
-        )
+        pass
 
     def search_guild_members(
         self, query: str, limit: Optional[int] = None
@@ -672,14 +633,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.member.GuildMember`
             guild member objects
         """
-
-        return APIDataGen(
-            GuildMember,
-            self._http.get(
-                f"guilds/{self.id}/members/search",
-                params={"query": query, "limit": limit},
-            ),
-        )
+        pass
 
     @overload
     async def add_guild_member(
@@ -723,13 +677,7 @@ class Guild(APIObject):
         """
 
     async def add_guild_member(self, user_id, reason=None, **kwargs):
-        data = await self._http.put(
-            f"guilds/{self.id}/members/{user_id}",
-            data=kwargs,
-            headers={"X-Audit-Log-Reason": reason},
-        )
-
-        return GuildMember.from_dict(data) if data else None
+        pass
 
     async def modify_current_member(
         self, nick: str, reason: Optional[str] = None
@@ -748,12 +696,7 @@ class Guild(APIObject):
         class:`~pincer.objects.guild.member.GuildMember
             current guild member
         """
-        data = self._http.patch(
-            f"guilds/{self.id}/members/@me",
-            {"nick": nick},
-            headers={"X-Audit-Log-Reason": reason},
-        )
-        return GuildMember.from_dict(data)
+        pass
 
     async def add_guild_member_role(
         self, user_id: int, role_id: int, reason: Optional[str] = None
@@ -770,10 +713,7 @@ class Guild(APIObject):
         reason : Optional[:class:`str`]
             audit log reason |default| :data:`None`
         """
-        await self._http.put(
-            f"guilds/{self.id}/members/{user_id}/roles/{role_id}",
-            headers={"X-Audit-Log-Reason": reason},
-        )
+        pass
 
     async def remove_guild_member_role(
         self, user_id: int, role_id: int, reason: Optional[str] = None
@@ -790,10 +730,7 @@ class Guild(APIObject):
         reason : Optional[:class:`str`]
             audit log reason |default| :data:`None`
         """
-        await self._http.delete(
-            f"guilds/{self.id}/members/{user_id}/roles/{role_id}",
-            headers={"X-Audit-Log-Reason": reason},
-        )
+        pass
 
     async def remove_guild_member(
         self, user_id: int, reason: Optional[str] = None
@@ -808,10 +745,7 @@ class Guild(APIObject):
         reason : Optional[:class:`str`]
             audit log reason |default| :data:`None`
         """
-        await self._http.delete(
-            f"guilds/{self.id}/members/{user_id}",
-            headers={"X-Audit-Log-Reason": reason},
-        )
+        pass
 
     async def ban(
         self,
@@ -831,20 +765,7 @@ class Guild(APIObject):
         delete_message_days : Optional[:class:`int`]
             Number of days to delete messages for (0-7)
         """
-        headers = {}
-        member_id: int = member if isinstance(member, int) else member.id
-
-        if reason is not None:
-            headers["X-Audit-Log-Reason"] = reason
-
-        data = {}
-
-        if delete_message_days is not None:
-            data["delete_message_days"] = delete_message_days
-
-        await self._http.put(
-            f"/guilds/{self.id}/bans/{member_id}", data=data, headers=headers
-        )
+        pass
 
     async def kick(
         self, member: Union[int, GuildMember], reason: Optional[str] = None
@@ -859,15 +780,7 @@ class Guild(APIObject):
         reason : Optional[:class:`str`]
             Reason for the kick.
         """
-        headers = {}
-        member_id: int = member if isinstance(member, int) else member.id
-
-        if reason is not None:
-            headers["X-Audit-Log-Reason"] = reason
-
-        await self._http.delete(
-            f"/guilds/{self.id}/members/{member_id}", headers=headers
-        )
+        pass
 
     def get_roles(self) -> APIDataGen[Role]:
         """|coro|
@@ -878,8 +791,7 @@ class Guild(APIObject):
         AsyncGenerator[:class:`~pincer.objects.guild.role.Role`, :data:`None`]
             An async generator of Role objects.
         """
-
-        return APIDataGen(Role, self._http.get(f"guilds/{self.id}/roles"))
+        pass
 
     @overload
     async def create_role(
@@ -930,13 +842,7 @@ class Guild(APIObject):
         ...
 
     async def create_role(self, reason: Optional[str] = None, **kwargs) -> Role:
-        return Role.from_dict(
-            await self._http.post(
-                f"guilds/{self.id}/roles",
-                data=kwargs,
-                headers={"X-Audit-Log-Reason": reason},
-            )
-        )
+        pass
 
     def edit_role_position(
         self,
@@ -961,14 +867,7 @@ class Guild(APIObject):
         AsyncGenerator[:class:`~pincer.objects.guild.role.Role`, :data:`None`]
             An async generator of all the guild's role objects.
         """
-        return APIDataGen(
-            Role,
-            self._http.patch(
-                f"guilds/{self.id}/roles",
-                data={"id": id, "position": position},
-                headers={"X-Audit-Log-Reason": reason},
-            ),
-        )
+        pass
 
     @overload
     async def edit_role(
@@ -1023,13 +922,7 @@ class Guild(APIObject):
     async def edit_role(
         self, id: Snowflake, reason: Optional[str] = None, **kwargs
     ) -> Role:
-        return Role.from_dict(
-            await self._http.patch(
-                f"guilds/{self.id}/roles/{id}",
-                data=kwargs,
-                headers={"X-Audit-Log-Reason": reason},
-            )
-        )
+        pass
 
     async def delete_role(self, id: Snowflake, reason: Optional[str] = None):
         """|coro|
@@ -1043,10 +936,7 @@ class Guild(APIObject):
         reason : Optional[:class:`str`]
             The reason for deleting the role |default| :data:`None`
         """
-        await self._http.delete(
-            f"guilds/{self.id}/roles/{id}",
-            headers={"X-Audit-Log-Reason": reason},
-        )
+        pass
 
     def get_bans(self) -> APIDataGen[Ban]:
         """|coro|
@@ -1057,8 +947,7 @@ class Guild(APIObject):
         AsyncGenerator[:class:`~pincer.objects.guild.ban.Ban`, :data:`None`]
             An async generator of Ban objects.
         """
-
-        return APIDataGen(Ban, self._http.get(f"guilds/{self.id}/bans"))
+        pass
 
     async def get_ban(self, id: Snowflake) -> Ban:
         """|coro|
@@ -1074,9 +963,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.ban.Ban`
             The Ban object.
         """
-        return Ban.from_dict(
-            await self._http.get(f"guilds/{self.id}/bans/{id}")
-        )
+        pass
 
     async def unban(self, id: Snowflake, reason: Optional[str] = None):
         """|coro|
@@ -1089,10 +976,7 @@ class Guild(APIObject):
         reason : Optional[:class:`str`]
             The reason for unbanning the user |default| :data:`None`
         """
-        await self._http.delete(
-            f"guilds/{self.id}/bans/{id}",
-            headers={"X-Audit-Log-Reason": reason},
-        )
+        pass
 
     @overload
     async def edit(
@@ -1191,8 +1075,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.guild.GuildPreview`
             The guild preview object.
         """
-        data = await self._http.get(f"guilds/{self.id}/preview")
-        return GuildPreview.from_dict(data)
+        pass
 
     async def delete(self):
         """|coro|
@@ -1221,10 +1104,7 @@ class Guild(APIObject):
         :class:`int`
             The number of members that would be removed.
         """
-        return await self._http.get(
-            f"guilds/{self.id}/prune",
-            params={"days": days, "include_roles": include_roles},
-        )["pruned"]
+        pass
 
     async def prune(
         self,
@@ -1255,15 +1135,7 @@ class Guild(APIObject):
         :class:`int`
             The number of members that were removed.
         """
-        return await self._http.post(
-            f"guilds/{self.id}/prune",
-            data={
-                "days": days,
-                "compute_prune_days": compute_prune_days,
-                "include_roles": include_roles,
-            },
-            headers={"X-Audit-Log-Reason": reason},
-        )["pruned"]
+        pass
 
     def get_voice_regions(self) -> APIDataGen[VoiceRegion]:
         """|coro|
@@ -1274,10 +1146,7 @@ class Guild(APIObject):
         AsyncGenerator[:class:`~pincer.objects.voice.VoiceRegion`, :data:`None`]
             An async generator of voice regions.
         """
-
-        return APIDataGen(
-            VoiceRegion, self._http.get(f"guilds/{self.id}/regions")
-        )
+        pass
 
     def get_invites(self) -> APIDataGen[Invite]:
         """|coro|
@@ -1289,8 +1158,7 @@ class Guild(APIObject):
         AsyncGenerator[:class:`~pincer.objects.invite.Invite`, :data:`None`]
             An async generator of invites.
         """
-
-        return APIDataGen(Invite, self._http.get(f"guilds/{self.id}/invites"))
+        pass
 
     async def get_invite(self, code: str) -> Invite:
         """|coro|
@@ -1306,8 +1174,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.invite.Invite`
             The invite object.
         """
-        data = await self._http.get(f"invite/{code}")
-        return Invite.from_dict(data)
+        pass
 
     def get_integrations(self) -> APIDataGen[Integration]:
         """|coro|
@@ -1319,10 +1186,7 @@ class Guild(APIObject):
         AsyncGenerator[:class:`~pincer.objects.integration.Integration`, :data:`None`]
             An async generator of integrations.
         """
-
-        return APIDataGen(
-            Integration, self._http.get(f"guilds/{self.id}/integrations")
-        )
+        pass
 
     async def delete_integration(
         self, integration: Integration, reason: Optional[str] = None
@@ -1338,10 +1202,7 @@ class Guild(APIObject):
         reason : Optional[:class:`str`]
             Reason for the deletion |default| :data:`None`
         """
-        await self._http.delete(
-            f"guilds/{self.id}/integrations/{integration.id}",
-            headers={"X-Audit-Log-Reason": reason},
-        )
+        pass
 
     async def delete_invite(self, code: str):
         """|coro|
@@ -1353,7 +1214,7 @@ class Guild(APIObject):
         code : :class:`str`
             The code of the invite to delete.
         """
-        await self._http.delete(f"guilds/{self.id}/invites/{code}")
+        pass
 
     async def get_widget_settings(self) -> GuildWidget:
         """|coro|
@@ -1365,9 +1226,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.widget.GuildWidget`
             The guild widget settings.
         """
-        return GuildWidget.from_dict(
-            await self._http.get(f"guilds/{self.id}/widget")
-        )
+        pass
 
     async def modify_widget(
         self, reason: Optional[str] = None, **kwargs
@@ -1388,18 +1247,13 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.widget.GuildWidget`
             The updated GuildWidget object
         """
-        data = await self._http.patch(
-            f"guilds/{self.id}/widget",
-            data=kwargs,
-            headers={"X-Audit-Log-Reason": reason},
-        )
-        return GuildWidget.from_dict(data)
+        pass
 
     async def get_widget(self) -> Dict[str, JSONSerializable]:
         """|coro|
         Returns the widget for the guild
         """
-        return await self._http.get(f"guilds/{self.id}/widget.json")
+        pass
 
     @property
     async def vanity_url(self) -> Invite:
@@ -1413,8 +1267,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.invite.Invite`
             The vanity url for the guild.
         """
-        data = await self._http.get(f"guilds/{self.id}/vanity-url")
-        return Invite.from_dict(data)
+        pass
 
     async def get_widget_image(
         self, style: Optional[str] = "shield"
@@ -1452,7 +1305,7 @@ class Guild(APIObject):
         :class:`str`
             A PNG image of the guild widget.
         """
-        return await self._http.get(f"guilds/{self.id}/widget.png?{style=!s}")
+        pass
 
     async def get_welcome_screen(self) -> WelcomeScreen:
         """Returns the welcome screen for the guild.
@@ -1462,8 +1315,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.welcome_screen.WelcomeScreen`
             The welcome screen for the guild.
         """
-        data = await self._http.get(f"guilds/{self.id}/welcome-screen")
-        return WelcomeScreen.from_dict(data)
+        pass
 
     async def modify_welcome_screen(
         self,
@@ -1494,16 +1346,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.welcome_screen.WelcomeScreen`
             The updated WelcomeScreen object
         """
-        data = await self._http.patch(
-            f"guilds/{self.id}/welcome-screen",
-            data={
-                "enabled": enabled,
-                "welcome_channels": welcome_channels,
-                "description": description,
-            },
-            headers={"X-Audit-Log-Reason": reason},
-        )
-        return WelcomeScreen.from_dict(data)
+        pass
 
     async def modify_current_user_voice_state(
         self,
@@ -1533,14 +1376,7 @@ class Guild(APIObject):
         request_to_speak_timestamp : Optional[:class:`~pincer.utils.timestamp.Timestamp`]
             Sets the user's request to speak
         """
-        await self._http.patch(
-            f"guilds/{self.id}/voice-states/@me",
-            data={
-                "channel_id": channel_id,
-                "suppress": suppress,
-                "request_to_speak_timestamp": request_to_speak_timestamp,
-            },
-        )
+        pass
 
     async def modify_user_voice_state(
         self, user: User, channel_id: Snowflake, suppress: Optional[bool] = None
@@ -1568,10 +1404,7 @@ class Guild(APIObject):
         suppress : Optional[:class:`bool`]
             Toggles the user's suppress state |default| :data:`None`
         """
-        await self._http.patch(
-            f"guilds/{self.id}/voice-states/{user.id}",
-            data={"channel_id": channel_id, "suppress": suppress},
-        )
+        pass
 
     async def get_audit_log(self) -> AuditLog:
         """|coro|
@@ -1583,9 +1416,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.audit_log.AuditLog`
             The audit log object for the guild.
         """
-        return AuditLog.from_dict(
-            await self._http.get(f"guilds/{self.id}/audit-logs")
-        )
+        pass
 
     def get_emojis(self) -> APIDataGen[Emoji]:
         """|coro|
@@ -1596,7 +1427,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.emoji.Emoji`
             The emoji object.
         """
-        return APIDataGen(Emoji, self._http.get(f"guilds/{self.id}/emojis"))
+        pass
 
     async def get_emoji(self, id: Snowflake) -> Emoji:
         """|coro|
@@ -1612,9 +1443,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.emoji.Emoji`
             The emoji object.
         """
-        return Emoji.from_dict(
-            await self._http.get(f"guilds/{self.id}/emojis/{id}")
-        )
+        pass
 
     async def create_emoji(
         self,
@@ -1647,14 +1476,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.emoji.Emoji`
             The newly created emoji object.
         """
-        roles = [] if roles is None else roles
-
-        data = await self._http.post(
-            f"guilds/{self.id}/emojis",
-            data={"name": name, "image": image.uri, "roles": roles},
-            headers={"X-Audit-Log-Reason": reason},
-        )
-        return Emoji.from_dict(data)
+        pass
 
     async def edit_emoji(
         self,
@@ -1684,12 +1506,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.emoji.Emoji`
             The modified emoji object.
         """
-        data = await self._http.patch(
-            f"guilds/{self.id}/emojis/{id}",
-            data={"name": name, "roles": roles},
-            headers={"X-Audit-Log-Reason": reason},
-        )
-        return Emoji.from_dict(data)
+        pass
 
     async def delete_emoji(
         self, id: Snowflake, *, reason: Optional[str] = None
@@ -1705,10 +1522,7 @@ class Guild(APIObject):
         reason : Optional[:class:`str`]
             The reason for deleting the emoji |default| :data:`None`
         """
-        await self._http.delete(
-            f"guilds/{self.id}/emojis/{id}",
-            headers={"X-Audit-Log-Reason": reason},
-        )
+        pass
 
     def get_templates(self) -> APIDataGen[GuildTemplate]:
         """|coro|
@@ -1719,10 +1533,7 @@ class Guild(APIObject):
         AsyncGenerator[:class:`~pincer.objects.guild.template.GuildTemplate`, :data:`None`]
             The guild template object.
         """
-
-        return APIDataGen(
-            GuildTemplate, self._http.get(f"guilds/{self.id}/templates")
-        )
+        pass
 
     async def create_template(
         self, name: str, description: Optional[str] = None
@@ -1743,11 +1554,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.template.GuildTemplate`
             The newly created template object.
         """
-        data = await self._http.post(
-            f"guilds/{self.id}/templates",
-            data={"name": name, "description": description},
-        )
-        return GuildTemplate.from_dict(data)
+        pass
 
     async def sync_template(self, template: GuildTemplate) -> GuildTemplate:
         """|coro|
@@ -1764,10 +1571,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.template.GuildTemplate`
             The synced template object.
         """
-        data = await self._http.put(
-            f"guilds/{self.id}/templates/{template.code}"
-        )
-        return GuildTemplate.from_dict(data)
+        pass
 
     async def edit_template(
         self,
@@ -1796,11 +1600,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.template.GuildTemplate`
             The edited template object.
         """
-        data = await self._http.patch(
-            f"guilds/{self.id}/templates/{template.code}",
-            data={"name": name, "description": description},
-        )
-        return GuildTemplate.from_dict(data)
+        pass
 
     async def delete_template(self, template: GuildTemplate) -> GuildTemplate:
         """|coro|
@@ -1817,10 +1617,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.template.GuildTemplate`
             The deleted template object.
         """
-        data = await self._http.delete(
-            f"guilds/{self.id}/templates/{template.code}"
-        )
-        return GuildTemplate.from_dict(data)
+        pass
 
     def list_stickers(self) -> APIDataGen[Sticker]:
         """|coro|
@@ -1833,8 +1630,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.message.sticker.Sticker`
             a sticker for the current guild
         """
-
-        return APIDataGen(Sticker, self._http.get(f"guild/{self.id}/stickers"))
+        pass
 
     async def get_sticker(self, _id: Snowflake) -> Sticker:
         """|coro|
@@ -1852,8 +1648,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.message.sticker.Sticker`
             the sticker requested
         """
-        sticker = await self._http.get(f"guilds/{self.id}/stickers/{_id}")
-        return Sticker.from_dict(sticker)
+        pass
 
     async def create_sticker(
         self,
@@ -1885,23 +1680,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.message.sticker.Sticker`
             the newly created sticker
         """  # noqa: E501
-
-        form = FormData()
-        form.add_field("name", name)
-        form.add_field("tags", tags)
-        form.add_field("description", description)
-        form.add_field("file", file.content, content_type=file.content_type)
-
-        payload = form()
-
-        sticker = await self._http.post(
-            f"guilds/{self.id}/stickers",
-            data=payload,
-            headers={"X-Audit-Log-Reason": reason},
-            content_type=payload.content_type,
-        )
-
-        return Sticker.from_dict(sticker)
+        pass
 
     async def delete_sticker(self, _id: Snowflake):
         """|coro|
@@ -1913,7 +1692,7 @@ class Guild(APIObject):
         _id: Snowflake
             id of the sticker
         """
-        await self._http.delete(f"guilds/{self.id}/stickers/{_id}")
+        pass
 
     def get_webhooks(self) -> APIDataGen[Webhook]:
         """|coro|
@@ -1924,8 +1703,7 @@ class Guild(APIObject):
         AsyncGenerator[:class:`~pincer.objects.guild.webhook.Webhook`, None]
             The guild webhook object.
         """
-
-        return APIDataGen(Webhook, self._http.get(f"guilds/{self.id}/webhooks"))
+        pass
 
     def get_scheduled_events(
         self, with_user_count: bool = False
@@ -1943,14 +1721,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.scheduled_event.ScheduledEvent`
             The scheduled event object.
         """
-
-        return APIDataGen(
-            ScheduledEvent,
-            self._http.get(
-                f"guilds/{self.id}/scheduled-events",
-                param={"with_user_count": with_user_count},
-            ),
-        )
+        pass
 
     async def create_scheduled_event(
         self,
@@ -1998,29 +1769,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.scheduled_event.ScheduledEvent`
             The newly created scheduled event.
         """
-        if scheduled_start_time < datetime.now():
-            raise ValueError("An event cannot be created in the past")
-
-        if scheduled_end_time and scheduled_end_time < scheduled_start_time:
-            raise ValueError("An event cannot start before it ends")
-
-        data = await self._http.post(
-            f"guilds/{self.id}/scheduled-events",
-            data={
-                "name": name,
-                "privacy_level": privacy_level,
-                "entity_type": entity_type,
-                "scheduled_start_time": scheduled_start_time.isoformat(),
-                "scheduled_end_time": scheduled_end_time.isoformat()
-                if scheduled_end_time is not None
-                else None,
-                "entity_metadata": entity_metadata,
-                "channel_id": channel_id,
-                "description": description,
-            },
-            headers={"X-Audit-Log-Reason": reason},
-        )
-        return ScheduledEvent.from_dict(data)
+        pass
 
     async def get_scheduled_event(
         self, _id: int, with_user_count: bool = False
@@ -2040,11 +1789,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.scheduled_event.ScheduledEvent`
             The scheduled event object.
         """
-        data = await self._http.get(
-            f"guilds/{self.id}/scheduled-events/{_id}",
-            params={"with_user_count": with_user_count},
-        )
-        return ScheduledEvent.from_dict(data)
+        pass
 
     async def modify_scheduled_event(
         self,
@@ -2099,37 +1844,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.scheduled_event.ScheduledEvent`
             The scheduled event object.
         """
-        if scheduled_start_time:
-            if scheduled_start_time < datetime.now():
-                raise ValueError("An event cannot be created in the past")
-
-            if scheduled_end_time and scheduled_end_time < scheduled_start_time:
-                raise ValueError("An event cannot start before it ends")
-
-        kwargs: Dict[str, str] = remove_none(
-            {
-                "name": name,
-                "privacy_level": privacy_level,
-                "entity_type": entity_type,
-                "scheduled_start_time": scheduled_start_time.isoformat()
-                if scheduled_start_time is not None
-                else None,
-                "scheduled_end_time": scheduled_end_time.isoformat()
-                if scheduled_end_time is not None
-                else None,
-                "entity_metadata": entity_metadata,
-                "channel_id": channel_id,
-                "description": description,
-                "status": status,
-            }
-        )
-
-        data = await self._http.patch(
-            f"guilds/{self.id}/scheduled-events/{_id}",
-            data=kwargs,
-            headers={"X-Audit-Log-Reason": reason},
-        )
-        return ScheduledEvent.from_dict(data)
+        pass
 
     async def delete_scheduled_event(self, _id: int):
         """
@@ -2140,7 +1855,7 @@ class Guild(APIObject):
         _id : :class:`int`
             The id of the scheduled event.
         """
-        await self._http.delete(f"guilds/{self.id}/scheduled-events/{_id}")
+        pass
 
     def get_guild_scheduled_event_users(
         self,
@@ -2171,22 +1886,7 @@ class Guild(APIObject):
         :class:`~pincer.objects.guild.scheduled_event.GuildScheduledEventUser`
             The scheduled event user object.
         """
-        params = remove_none(
-            {
-                "limit": limit,
-                "with_member": with_member,
-                "before": before,
-                "after": after,
-            }
-        )
-
-        return APIDataGen(
-            GuildScheduledEventUser,
-            self._http.get(
-                f"guilds/{self.id}/scheduled-events/{_id}/users",
-                params=params,
-            ),
-        )
+        pass
 
     @classmethod
     def from_dict(cls, data) -> Guild:

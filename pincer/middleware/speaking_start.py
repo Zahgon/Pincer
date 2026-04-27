@@ -35,8 +35,8 @@ async def speaking_start_middleware(
     Tuple[:class:`str`, :class:`SpeakingStartEvent`]
         ``on_speaking_start`` and a ``SpeakingStartEvent``
     """
-    return ("on_speaking_start", SpeakingStartEvent.from_dict(payload.data))
+    pass
 
 
 def export() -> Coro:
-    return speaking_start_middleware
+    pass

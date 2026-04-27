@@ -37,8 +37,8 @@ async def webhooks_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.webhook.WebhooksUpdateEvent`]
         ``on_webhooks_update`` and a ``WebhooksUpdateEvent``
     """  # noqa: E501
-    return ("on_webhooks_update", WebhooksUpdateEvent.from_dict(payload.data))
+    pass
 
 
 def export():
-    return webhooks_update_middleware
+    pass

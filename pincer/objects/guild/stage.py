@@ -58,7 +58,7 @@ class StageInstance(APIObject, ChannelProperty, GuildProperty):
 
     @classmethod
     async def from_id(cls, client: Client, _id: int) -> StageInstance:
-        return client.http.get(f"stage-instance/{_id}")
+        pass
 
     async def modify(
         self,
@@ -79,5 +79,4 @@ class StageInstance(APIObject, ChannelProperty, GuildProperty):
         reason : Optional[:class:`str`]
             The reason for the modification
         """
-
-        await self._client.modify_stage(self.id, topic, privacy_level, reason)
+        pass

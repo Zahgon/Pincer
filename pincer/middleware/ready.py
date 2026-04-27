@@ -40,24 +40,8 @@ async def on_ready_middleware(
     Tuple[:class:`str`]
         ``on_ready``
     """
-
-    gateway.set_session_id(payload.data.get("session_id"))
-
-    user = payload.data.get("user")
-    guilds = payload.data.get("guilds")
-
-    if not user or guilds is None:
-        raise InvalidPayload(
-            "A `user` and `guilds` key/value pair is expected on the "
-            "`ready` payload event."
-        )
-
-    self.bot = User.from_dict(user)
-    self.guilds = dict(map(lambda i: (i["id"], None), guilds))
-
-    await ChatCommandHandler(self).initialize()
-    return ("on_ready",)
+    pass
 
 
 def export() -> Coro:
-    return on_ready_middleware
+    pass

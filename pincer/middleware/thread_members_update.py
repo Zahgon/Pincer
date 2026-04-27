@@ -34,11 +34,8 @@ async def thread_members_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.thread.ThreadMembersUpdateEvent`]
         ``on_thread_members_update`` and an ``ThreadMembersUpdateEvent``
     """  # noqa: E501
-    return (
-        "on_thread_members_update",
-        ThreadMembersUpdateEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export():
-    return thread_members_update_middleware
+    pass

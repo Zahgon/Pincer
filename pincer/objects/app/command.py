@@ -192,10 +192,7 @@ class AppCommand(APIObject, GuildProperty):
         option : :class:`~pincer.objects.app.command.AppCommandOption`
             The option which will be appended.
         """
-        if self.options:
-            self.options.append(option)
-        else:
-            self.options = [option]
+        pass
 
 
 @dataclass(repr=False)

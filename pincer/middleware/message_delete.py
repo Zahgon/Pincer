@@ -34,9 +34,8 @@ async def on_message_delete_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.message.MessageDeleteEvent`]
         ``on_message_delete`` and a ``MessageDeleteEvent``
     """  # noqa: E501
-
-    return ("on_message_delete", MessageDeleteEvent.from_dict(payload.data))
+    pass
 
 
 def export():
-    return on_message_delete_middleware
+    pass

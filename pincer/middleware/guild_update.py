@@ -34,15 +34,8 @@ async def guild_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.guild.guild.Guild`]
         ``on_guild_Update`` and an ``Guild``
     """
-
-    guild = Guild.from_dict(payload.data)
-    self.guilds[guild.id] = guild
-
-    for channel in guild.channels:
-        self.channels[channel.id] = channel
-
-    return "on_guild_update", guild
+    pass
 
 
 def export():
-    return guild_update_middleware
+    pass

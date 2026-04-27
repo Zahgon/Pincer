@@ -130,18 +130,10 @@ class GuildMember(BaseMember, User):
         user: APINullable[:class:`~pincer.objects.user.user.User`]
             A user class to copy the fields from
         """
-
-        # Inspired from this thread
-        # https://stackoverflow.com/questions/57962873/easiest-way-to-copy-all-fields-from-one-dataclass-instance-to-another
-
-        for key, value in user.__dict__.items():
-            setattr(self, key, value)
-
-        self.user = MISSING
+        pass
 
     @classmethod
     async def from_id(
         cls, client: Client, guild_id: int, user_id: int
     ) -> GuildMember:
-        data = await client.http.get(f"guilds/{guild_id}/members/{user_id}")
-        return cls.from_dict(data)
+        pass

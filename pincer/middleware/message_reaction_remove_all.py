@@ -34,12 +34,8 @@ async def message_reaction_remove_all_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.message.MessageReactionRemoveAllEvent`]
         ``on_message_reaction_remove_all`` and an ``MessageReactionRemoveAllEvent``
     """  # noqa: E501
-
-    return (
-        "on_message_reaction_remove_all",
-        MessageReactionRemoveAllEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export():
-    return message_reaction_remove_all_middleware
+    pass

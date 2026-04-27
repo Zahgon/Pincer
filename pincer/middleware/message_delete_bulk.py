@@ -35,11 +35,8 @@ async def message_delete_bulk_middleware(
     Tuple[:class:`str`, :class:`~pincer.events.message.MessageDeleteBulkEvent`]
         ``on_message_delete_bulk`` and an ``MessageDeleteBulkEvent``
     """
-    return (
-        "on_message_delete_bulk",
-        MessageDeleteBulkEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return message_delete_bulk_middleware
+    pass

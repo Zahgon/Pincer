@@ -35,17 +35,8 @@ async def stage_instance_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.guild.stage.StageInstance`]
         ``on_stage_instance_update`` and a ``StageInstance``
     """
-
-    stage = StageInstance.from_dict(payload.data)
-
-    guild = self.guilds.get(stage.guild_id)
-    if guild:
-        guild.stage_instances = replace(
-            lambda _stage: _stage.id == stage.id, guild.stage_instances, stage
-        )
-
-    return "on_stage_instance_update", stage
+    pass
 
 
 def export() -> Coro:
-    return stage_instance_update_middleware
+    pass

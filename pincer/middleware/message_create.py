@@ -35,8 +35,8 @@ async def message_create_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.message.user_message.UserMessage`]
         ``on_message`` and a ``UserMessage``
     """  # noqa: E501
-    return ("on_message", UserMessage.from_dict(payload.data))
+    pass
 
 
 def export():
-    return message_create_middleware
+    pass

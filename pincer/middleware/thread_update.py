@@ -35,20 +35,8 @@ async def thread_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.guild.channel.Channel`]
         ``on_thread_update`` and an ``Channel``
     """
-
-    channel = Channel.from_dict(payload.data)
-    guild = self.guilds.get(channel.guild_id)
-
-    if guild:
-        guild.threads = replace(
-            lambda _channel: _channel.id == channel.id,
-            self.guilds[channel.guild_id].threads,
-            channel,
-        )
-        self.channels[channel.id] = channel
-
-    return "on_thread_update", channel
+    pass
 
 
 def export():
-    return thread_update_middleware
+    pass

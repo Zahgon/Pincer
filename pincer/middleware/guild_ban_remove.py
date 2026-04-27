@@ -35,9 +35,8 @@ async def guild_ban_remove_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.guild.GuildBanRemoveEvent`]
         ``on_guild_ban_remove_update`` and a ``GuildBanRemoveEvent``
     """  # noqa: E501
-
-    return ("on_guild_ban_remove", GuildBanRemoveEvent.from_dict(payload.data))
+    pass
 
 
 def export() -> Coro:
-    return guild_ban_remove_middleware
+    pass

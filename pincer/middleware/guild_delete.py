@@ -34,16 +34,8 @@ async def guild_delete_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.guild.guild.UnavailableGuild`]
         ``on_guild_delete`` and an ``UnavailableGuild``
     """
-
-    guild = UnavailableGuild.from_dict(payload.data)
-
-    self.guilds.pop(guild.id, None)
-
-    for channel in self.guild.channels:
-        self.channels.pop(channel.id, None)
-
-    return "on_guild_delete", guild
+    pass
 
 
 def export():
-    return guild_delete_middleware
+    pass

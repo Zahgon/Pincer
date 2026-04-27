@@ -59,10 +59,4 @@ class GatewayDispatch:
         :class:`~pincer.core.dispatch.GatewayDispatch`
             The new class.
         """
-        payload: Dict[str, Union[int, str, Dict[str, Any]]] = loads(payload)
-        return cls(
-            payload.get("op"),
-            payload.get("d"),
-            payload.get("s"),
-            payload.get("t"),
-        )
+        pass

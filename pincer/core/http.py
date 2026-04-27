@@ -349,7 +349,7 @@ class HTTPClient:
         Optional[:class:`Dict`]
             The response from discord.
         """
-        return await self.__send(self.__session.head, route)
+        pass
 
     async def options(self, route: str) -> Optional[Dict]:
         """|coro|
@@ -366,7 +366,7 @@ class HTTPClient:
         Optional[:class:`Dict`]
             The response from discord.
         """
-        return await self.__send(self.__session.options, route)
+        pass
 
     async def patch(
         self,
@@ -466,10 +466,4 @@ class HTTPClient:
         Optional[:class:`Dict`]
             JSON response from the discord API.
         """
-        return await self.__send(
-            self.__session.put,
-            route,
-            content_type=content_type,
-            data=data,
-            headers=headers,
-        )
+        pass

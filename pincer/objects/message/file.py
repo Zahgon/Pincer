@@ -75,10 +75,7 @@ def _get_file_extension(filename: str) -> Optional[str]:
     Optional[:class:`str`]
         The file extension or :data:`None`
     """
-    path = os.path.splitext(filename)
-    if len(path) >= 2:
-        return path[1][1:]
-    return None
+    pass
 
 
 @dataclass
@@ -118,14 +115,7 @@ class File:
         :class:`~pincer.objects.message.file.File`
             The new file object.
         """
-        with open(filepath, "rb") as data:
-            file = data.read()
-
-        return cls(
-            content=file,
-            image_format=_get_file_extension(filename),
-            filename=filename or os.path.basename(filepath),
-        )
+        pass
 
     @classmethod
     def from_pillow_image(
@@ -159,27 +149,7 @@ class File:
         ModuleNotFoundError:
             ``Pillow`` is not installed
         """
-        if not PILLOW_IMPORT:
-            raise ModuleNotFoundError(
-                "The `Pillow` library is required for sending and converting "
-                "pillow images,"
-            )
-
-        if image_format is None:
-            image_format = _get_file_extension(filename)
-
-        if image_format == "jpg":
-            image_format = "jpeg"
-
-        # https://stackoverflow.com/questions/33101935/convert-pil-image-to-byte-array
-        # Credit goes to second answer
-        img_byte_arr = BytesIO()
-        img.save(img_byte_arr, format=image_format)
-        img_bytes = img_byte_arr.getvalue()
-
-        return cls(
-            content=img_bytes, image_format=image_format, filename=filename
-        )
+        pass
 
     @property
     def uri(self) -> str:
@@ -190,16 +160,8 @@ class File:
             The uri for the image.
             See `<https://discord.com/developers/docs/reference#api-versioning>`_.
         """  # noqa: E501
-        if self.image_format not in {"jpeg", "png", "gif"}:
-            raise ImageEncodingError(
-                'Only image types "jpeg", "png", and "gif" can be sent in'
-                " an Image URI"
-            )
-
-        encoded_bytes = b64encode(self.content).decode("ascii")
-
-        return f"data:image/{self.image_format};base64,{encoded_bytes}"
+        pass
 
     @property
     def content_type(self):
-        return f"image/{self.image_format}"
+        pass

@@ -37,20 +37,8 @@ async def voice_state_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.user.voice_state.VoiceState`]
         ``on_voice_state_update`` and a ``VoiceState``
     """  # noqa: E501
-
-    voice_state = VoiceState.from_dict(payload.data)
-    guild = self.guilds.get(voice_state.guild_id)
-
-    if guild:
-        for index, state in enumerate(guild.voice_states):
-            if state.user_id == voice_state.user_id:
-                guild.voice_states[index] = voice_state
-                break
-        else:
-            guild.voice_states.append(voice_state)
-
-    return "on_voice_state_update", voice_state
+    pass
 
 
 def export():
-    return voice_state_update_middleware
+    pass

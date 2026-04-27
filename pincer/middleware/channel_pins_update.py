@@ -34,14 +34,8 @@ async def channel_pins_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.guild.channel.Channel`]
         ``on_channel_pins_update`` and a ``Channel``
     """
-
-    event = ChannelPinsUpdateEvent.from_dict(payload.data)
-    self.channels[
-        event.channel_id
-    ].last_pin_timestamp = event.last_pin_timestamp
-
-    return ("on_channel_pins_update", event)
+    pass
 
 
 def export():
-    return channel_pins_update_middleware
+    pass

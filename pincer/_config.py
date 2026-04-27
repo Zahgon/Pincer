@@ -23,9 +23,7 @@ class GatewayConfig:
         :class:`str`:
             The GatewayConfig's uri.
         """
-        return (
-            f"{uri}" f"?v={cls.version}" f"&encoding={cls.encoding}"
-        ) + f"&compress={cls.compression}" * cls.compressed()
+        pass
 
     @classmethod
     def compressed(cls) -> bool:
@@ -35,4 +33,4 @@ class GatewayConfig:
         :class:`bool`:
             Whether the Gateway should compress payloads or not.
         """
-        return cls.compression in ["zlib-stream", "zlib-payload"]
+        pass

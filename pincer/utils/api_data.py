@@ -24,8 +24,7 @@ class APIDataGen(Generic[T]):
         self.request_func = request_func
 
     async def __async(self) -> List[T]:
-        data = await self.request_func
-        return [self.fac(i) for i in data]
+        pass
 
     def __await__(self) -> Generator[Any, None, Any]:
         return self.__async().__await__()

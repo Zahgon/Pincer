@@ -93,10 +93,7 @@ class APIObject:
 
     @property
     def _http(self) -> HTTPClient:
-        if not self._client:
-            raise AttributeError("Object is not yet linked to a client")
-
-        return self._client.http
+        pass
 
     @classmethod
     def bind_client(cls, client: Client):
@@ -132,22 +129,7 @@ class APIObject:
             Exception which is raised when the type annotation has not enough
             or too many arguments for the parser to handle.
         """
-        origin = get_origin(arg_type)
-
-        if origin is Union:
-            # Ahh yes, typing module has no type annotations for this...
-            # noinspection PyTypeChecker
-            args: Tuple[type] = get_args(arg_type)
-
-            if 2 <= len(args) < 4:
-                return args
-
-            raise InvalidArgumentAnnotation(
-                f"Attribute `{attr}` in `{type(self).__name__}` has too many "
-                f"or not enough arguments! (got {len(args)} expected 2-3)"
-            )
-
-        return (arg_type,)
+        pass
 
     def __attr_convert(self, attr_value: Dict, attr_type: T) -> T:
         """Convert an attribute to the requested attribute type using
@@ -165,22 +147,7 @@ class APIObject:
         T
             The instantiated version of the arg_type.
         """
-        factory = attr_type
-
-        # Always use `__factory__` over __init__
-        if getattr(attr_type, "__factory__", None):
-            factory = attr_type.__factory__
-
-        if attr_value is MISSING:
-            return MISSING
-
-        if attr_type is not None and isinstance(attr_value, attr_type):
-            return attr_value
-
-        if isinstance(attr_value, dict):
-            return factory(attr_value)
-
-        return factory(attr_value)
+        pass
 
     def __post_init__(self):
         TypeCache()
@@ -311,7 +278,7 @@ class GuildProperty:
         -------
         :class:`~pincer.objects.guild.guild.Guild`
         """
-        return self._client.guilds[self.guild_id]
+        pass
 
 
 class ChannelProperty:

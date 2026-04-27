@@ -34,15 +34,8 @@ async def thread_list_sync(
     Tuple[:class:`str`, :class:`~pincer.objects.guild.events.thread.ThreadListSyncEvent`]
         ``on_thread_list_sync`` and an ``ThreadListSyncEvent``
     """  # noqa: E501
-
-    event = ThreadListSyncEvent.from_dict(payload.data)
-    guild = self.guilds.get(event.guild_id)
-
-    if guild:
-        guild.threads = event.threads
-
-    return "on_thread_list_sync", event
+    pass
 
 
 def export():
-    return thread_list_sync
+    pass

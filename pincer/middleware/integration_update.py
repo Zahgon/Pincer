@@ -35,11 +35,8 @@ async def integration_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.events.integration.IntegrationUpdateEvent`]
         ``on_integration_update`` and an ``IntegrationUpdateEvent``
     """  # noqa: E501
-    return (
-        "on_integration_update",
-        IntegrationUpdateEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return integration_update_middleware
+    pass

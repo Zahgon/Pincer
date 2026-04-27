@@ -221,27 +221,7 @@ class Webhook(APIObject):
         wait: Optional[bool] = None,
         **kwargs,
     ):
-        if len(kwargs.get("embeds", [])) > 10:
-            raise EmbedOverflow("You can only include up to 10 embeds")
-
-        request_route = f"webhooks/{self.id}/{self.token}"
-
-        # Adding the subdirectory
-        if webhook_compatibility.value:
-            request_route += f"/{webhook_compatibility.value}"
-
-        # Adding query params
-        if wait is not None:
-            request_route += f"?{wait=}"
-        if thread_id is not None:
-            request_route += "&?"[wait is None] + f"{thread_id=}"
-
-        if webhook_compatibility == WebhookCompatibility.Default:
-            request_data = kwargs
-        else:
-            request_data = None
-
-        await self._http.post(request_route, data=request_data)
+        pass
 
     async def execute_github(
         self,
@@ -261,9 +241,7 @@ class Webhook(APIObject):
             response (defaults to ``true``, when ``false`` a message
             that is not saved does not return an error)
         """
-        await self.execute(
-            WebhookCompatibility.GitHub, thread_id=thread_id, wait=wait
-        )
+        pass
 
     async def execute_slack(
         self,
@@ -283,9 +261,7 @@ class Webhook(APIObject):
             response (defaults to ``true``, when ``false`` a message
             that is not saved does not return an error)
         """
-        await self.execute(
-            WebhookCompatibility.Slack, thread_id=thread_id, wait=wait
-        )
+        pass
 
     async def get_message(
         self, message_id: Snowflake, thread_id: Snowflake
@@ -305,12 +281,7 @@ class Webhook(APIObject):
         :class:`~pincer.objects.message.message.Message`
             The message
         """
-        return UserMessage.from_dict(
-            await self._http.get(
-                f"webhooks/{self.id}/{self.token}/messages/{message_id}",
-                params={"thread_id": thread_id},
-            )
-        )
+        pass
 
     async def delete_message(self, message_id: Snowflake, thread_id: Snowflake):
         """|coro|
@@ -323,10 +294,7 @@ class Webhook(APIObject):
         thread_id: :class:`~pincer.utils.snowflake.Snowflake`
             The ID of the thread to delete the message from
         """
-        await self._http.delete(
-            f"webhooks/{self.id}/{self.token}/messages/{message_id}"
-            + (f"?{thread_id=}" if thread_id else "")
-        )
+        pass
 
     @overload
     async def edit_message(
@@ -377,15 +345,7 @@ class Webhook(APIObject):
         thread_id: Optional[Snowflake] = None,
         **kwargs,
     ) -> UserMessage:
-        if len(kwargs.get("embeds", [])) > 10:
-            raise EmbedOverflow("You can only include up to 10 embeds")
-
-        data = await self._http.patch(
-            f"webhooks/{self.id}/{self.token}/messages/{message_id}"
-            + (f"?{thread_id=}" if thread_id else ""),
-            data=kwargs,
-        )
-        return UserMessage.from_dict(data)
+        pass
 
     @classmethod
     async def from_id(
@@ -408,8 +368,4 @@ class Webhook(APIObject):
         `~pincer.objects.guild.webhook.Webhook`
             The webhook with the given ID.
         """
-        return cls.from_dict(
-            await client.http.get(
-                f"webhooks/{id}" + (f"/{token}" if token else "")
-            )
-        )
+        pass

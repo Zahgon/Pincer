@@ -38,12 +38,8 @@ async def guild_member_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.guild.GuildMemberUpdateEvent`]
         ``on_guild_member_update`` and a ``GuildMemberUpdateEvent``
     """
-
-    return (
-        "on_guild_member_update",
-        GuildMemberUpdateEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return guild_member_update_middleware
+    pass

@@ -206,18 +206,7 @@ class Permissions:
         deny: :class:`int`
             The integer representation of the permissions that are denied
         """
-        clsobj = cls()
-
-        for enum in PermissionEnum:
-            value = None
-            if enum.value & allow:
-                value = True
-            elif enum.value & deny:
-                value = False
-
-            setattr(clsobj, enum.name.lower(), value)
-
-        return clsobj
+        pass
 
     def to_ints(self) -> Tuple[int]:
         """
@@ -228,36 +217,18 @@ class Permissions:
         :class:`Tuple[:class:`int`]`
             The integer representation of the permissions that are allowed and denied
         """
-        allow = 0
-        deny = 0
-        for enum in PermissionEnum:
-            if getattr(self, enum.name.lower()):
-                allow |= enum.value
-            elif getattr(self, enum.name.lower()) is False:
-                deny |= enum.value
-
-        return allow, deny
+        pass
 
     @property
     def allow(self) -> int:
         """
         Returns the integer representation of the permissions that are allowed
         """
-        allow = 0
-        for enum in PermissionEnum:
-            if getattr(self, enum.name.lower()):
-                allow |= enum.value
-
-        return allow
+        pass
 
     @property
     def deny(self) -> int:
         """
         Returns the integer representation of the permissions that are denied
         """
-        deny = 0
-        for enum in PermissionEnum:
-            if getattr(self, enum.name.lower()) is False:
-                deny |= enum.value
-
-        return deny
+        pass

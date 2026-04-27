@@ -35,11 +35,8 @@ async def voice_connection_status_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.voice.VoiceConnectionStatusEvent`]
         ``on_voice_connection_status`` and a ``VoiceConnectionStatusEvent``
     """  # noqa: E501
-    return (
-        "on_voice_connection_status",
-        VoiceConnectionStatusEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return voice_connection_status_middleware
+    pass

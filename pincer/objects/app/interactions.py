@@ -202,16 +202,10 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
         data : Dict[:class:`~pincer.utils.types.Snowflake`, Any]
             Resolved data to search through.
         """
-        return data[option.value] if data else None
+        pass
 
     def get_message_context(self):
-        return MessageContext(
-            self._client,
-            self.member or self.user,
-            self,
-            self.guild_id,
-            self.channel_id,
-        )
+        pass
 
     async def response(self) -> UserMessage:
         """|coro|
@@ -223,15 +217,7 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
         :class:`~pincer.objects.message.user_message.UserMessage`
             The fetched response!
         """
-        if not self.has_replied:
-            raise InteractionDoesNotExist(
-                "No interaction reply has been sent yet!"
-            )
-
-        resp = await self._http.get(
-            f"/webhooks/{self._client.bot.id}/{self.token}/messages/@original"
-        )
-        return UserMessage.from_dict(resp)
+        pass
 
     async def _base_ack(
         self, flags: Optional[InteractionFlags], callback_type: CallbackType
@@ -254,17 +240,7 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
             The interaction was already acknowledged, this can be
             because a reply or ack was already sent.
         """
-        if self.has_replied or self.has_acknowledged:
-            raise InteractionAlreadyAcknowledged(
-                "The interaction you are trying to acknowledge has already "
-                "been acknowledged"
-            )
-
-        self.has_acknowledged = True
-        await self._http.post(
-            f"interactions/{self.id}/{self.token}/callback",
-            {"type": callback_type, "data": {"flags": flags}},
-        )
+        pass
 
     async def ack(self, flags: Optional[InteractionFlags] = None):
         """|coro|
@@ -276,7 +252,7 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
         flags :class:`~pincer.objects.app.interaction_flags.InteractionFlags`
             The flags which must be applied to the reply. |default| :data:`None`
         """
-        return await self._base_ack(flags, CallbackType.DEFERRED_MESSAGE)
+        pass
 
     async def deferred_update_ack(
         self, flags: Optional[InteractionFlags] = None
@@ -289,7 +265,7 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
         flags :class:`~pincer.objects.app.interaction_flags.InteractionFlags`
             The flags which must be applied to the reply. |default| :data:`None`
         """
-        return await self._base_ack(flags, CallbackType.DEFERRED_UPDATE_MESSAGE)
+        pass
 
     async def __post_send_handler(self, message: Message):
         """Process the interaction after it was sent.
@@ -379,7 +355,7 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
         """|coro|
         Sends a reply to an interaction.
         """
-        return await self._base_reply(message, CallbackType.MESSAGE, False)
+        pass
 
     async def update(self, message: MessageConvertable) -> UserMessage:
         """|coro|
@@ -461,10 +437,7 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
         message :class:`~pincer.objects.message.message.Message`
             The followup message.
         """
-
-        if message.delete_after:
-            await sleep(message.delete_after)
-            await self.delete_followup(followup.id)
+        pass
 
     def __post_followup_sent(self, followup: UserMessage, message: Message):
         """Ensure the `__post_followup_send_handler` method its future.
@@ -476,7 +449,7 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
         message :class:`~pincer.objects.message.message.Message`
             The followup message.
         """
-        ensure_future(self.__post_followup_send_handler(followup, message))
+        pass
 
     async def followup(self, message: MessageConvertable) -> UserMessage:
         """|coro|
@@ -494,17 +467,7 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
         :class:`~pincer.objects.message.user_message.UserMessage`
             The message that has been sent.
         """
-        message = convert_message(self._client, message)
-        content_type, data = message.serialize()
-
-        resp = await self._http.post(
-            f"webhooks/{self._client.bot.id}/{self.token}",
-            data,
-            content_type=content_type,
-        )
-        msg = UserMessage.from_dict(resp)
-        self.__post_followup_sent(msg, message)
-        return msg
+        pass
 
     async def edit_followup(
         self, message_id: int, message: MessageConvertable
@@ -525,17 +488,7 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
         :class:`~pincer.objects.message.user_message.UserMessage`
             The updated message object.
         """
-        message = convert_message(self._client, message)
-        content_type, data = message.serialize()
-
-        resp = await self._http.patch(
-            f"webhooks/{self._client.bot.id}/{self.token}/messages/{message_id}",
-            data,
-            content_type=content_type,
-        )
-        msg = UserMessage.from_dict(resp)
-        self.__post_followup_sent(msg, message)
-        return msg
+        pass
 
     async def get_followup(self, message_id: int) -> UserMessage:
         """|coro|
@@ -552,11 +505,7 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
         :class:`~pincer.objects.message.user_message.UserMessage`
             The fetched message object.
         """
-
-        resp = await self._http.get(
-            f"webhooks/{self._client.bot.id}/{self.token}/messages/{message_id}",
-        )
-        return UserMessage.from_dict(resp)
+        pass
 
     async def delete_followup(self, message: Union[UserMessage, int]):
         """|coro|
@@ -568,8 +517,4 @@ class Interaction(APIObject, ChannelProperty, GuildProperty):
         message Union[:class:`~pincer.objects.user_message.UserMessage`, :class:`int`]
             The id/followup object of the followup message that must be deleted.
         """
-        message_id = message if isinstance(message, int) else message.id
-
-        await self._http.delete(
-            f"webhooks/{self._client.bot.id}/{self.token}/messages/{message_id}",
-        )
+        pass

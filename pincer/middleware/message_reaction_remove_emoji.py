@@ -37,17 +37,8 @@ async def message_reaction_remove_emoji_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.message.MessageReactionRemoveEmojiEvent`]
         ``on_message_reaction_remove_emoji`` and an ``MessageReactionRemoveEmojiEvent``
     """  # noqa: E501
-
-    return (
-        "on_message_reaction_remove_emoji",
-        MessageReactionRemoveEmojiEvent.from_dict(
-            {
-                "emoji": Emoji.from_dict(payload.data.pop("emoji")),
-                **payload.data,
-            }
-        ),
-    )
+    pass
 
 
 def export():
-    return message_reaction_remove_emoji_middleware
+    pass

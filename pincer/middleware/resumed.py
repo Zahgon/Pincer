@@ -39,15 +39,8 @@ async def on_resumed(
     Tuple[:class:`str`]
         ``on_ready``
     """
-
-    _log.debug(
-        "%s Successfully reconnected to Discord gateway. Restarting heartbeat.",
-        gateway.shard_key,
-    )
-    gateway.start_heartbeat()
-
-    return ("on_resumed",)
+    pass
 
 
 def export() -> Coro:
-    return on_resumed
+    pass

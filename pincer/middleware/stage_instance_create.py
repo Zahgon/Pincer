@@ -35,15 +35,8 @@ async def stage_instance_create_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.guild.stage.StageInstance`]
         ``on_stage_instance_create`` and a ``StageInstance``
     """
-
-    stage = StageInstance.from_dict(payload.data)
-
-    guild = self.guilds.get(stage.guild_id)
-    if guild:
-        guild.stage_instances.append(stage)
-
-    return "on_stage_instance_create", stage
+    pass
 
 
 def export() -> Coro:
-    return stage_instance_create_middleware
+    pass

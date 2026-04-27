@@ -99,12 +99,7 @@ class Message:
     @property
     def isempty(self) -> bool:
         """:class:`bool`: If the message is empty."""
-
-        return (
-            (not self.content or not self.content.strip())
-            and not self.embeds
-            and not self.attachments
-        )
+        pass
 
     def to_dict(self):
 

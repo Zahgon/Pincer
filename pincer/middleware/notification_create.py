@@ -38,13 +38,8 @@ async def notification_create_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.notification.NotificationCreateEvent`]
         ``on_notification_create`` and a ``NotificationCreateEvent``
     """  # noqa: E501
-    channel_id = payload.data.get("channel_id")
-    payload.data["message"]["channel_id"] = channel_id
-    return (
-        "on_notification_create",
-        NotificationCreateEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return notification_create_middleware
+    pass

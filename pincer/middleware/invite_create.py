@@ -35,8 +35,8 @@ async def invite_create_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.invite.InviteCreateEvent`]
         ``on_invite_create`` and an ``InviteCreateEvent``
     """  # noqa: E501
-    return ("on_invite_create", InviteCreateEvent.from_dict(payload.data))
+    pass
 
 
 def export() -> Coro:
-    return invite_create_middleware
+    pass

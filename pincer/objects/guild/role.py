@@ -92,13 +92,9 @@ class Role(APIObject):
     @property
     def mention(self) -> str:
         """:class:`str`\\: Returns the mention string for this role."""
-        return f"<@&{self.id}>"
+        pass
 
     # TODO: Implement Caching @Arthurdw
     @classmethod
     async def from_id(cls, client, guild_id: int, role_id: int) -> Role:
-        roles: list = await client.http.get(f"/guilds/{guild_id}/roles")
-
-        for role in roles:
-            if int(role["id"]) == role_id:
-                return cls.from_dict(role)
+        pass

@@ -38,9 +38,8 @@ async def guild_member_add_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.guild.GuildMemberAddEvent`]
         ``on_guild_member_add`` and a ``GuildMemberAddEvent``
     """
-
-    return ("on_guild_member_add", GuildMemberAddEvent.from_dict(payload.data))
+    pass
 
 
 def export() -> Coro:
-    return guild_member_add_middleware
+    pass

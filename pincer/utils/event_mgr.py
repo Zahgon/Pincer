@@ -44,17 +44,7 @@ class _Processable(ABC):
         event_value : Any
             Object to eval check with.
         """
-        if self.event_name != event_name:
-            return False
-
-        if self.check:
-            if event_value is not None:
-                return self.check(event_value)
-            else:
-                # Certain middleware do not have an event_value
-                return self.check()
-
-        return True
+        pass
 
 
 def _lowest_value(*args):
@@ -62,12 +52,7 @@ def _lowest_value(*args):
     Returns the lowest value from list of numbers. ``None`` is not counted as a
     value. ``None`` is returned if all arguments are ``None``.
     """
-    args_without_none = [n for n in args if n is not None]
-
-    if not args_without_none:
-        return None
-
-    return min(args_without_none)
+    pass
 
 
 class _Event(_Processable):
@@ -98,7 +83,7 @@ class _Event(_Processable):
 
     async def wait(self):
         """Waits until ``self.event`` is set."""
-        await self.event.wait()
+        pass
 
     def process(self, event_name: str, event_value: Any):
         # TODO: fix docs
@@ -112,9 +97,7 @@ class _Event(_Processable):
         -------
 
         """
-        if self.matches_event(event_name, event_value):
-            self.return_value = event_value
-            self.event.set()
+        pass
 
 
 class _LoopEmptyError(Exception):
@@ -161,25 +144,14 @@ class _LoopMgr(_Processable):
         -------
 
         """
-        if not self.can_expand:
-            return
-
-        if self.matches_event(event_name, event_value):
-            self.events.append(event_value)
-            self.wait.set()
+        pass
 
     async def get_next(self):
         """
         Returns the next item if the queue. If there are no items in the queue,
         it will return the next event that happens.
         """
-        if not self.events:
-            if not self.can_expand:
-                raise _LoopEmptyError
-
-            self.wait.clear()
-            await self.wait.wait()
-        return self.events.popleft()
+        pass
 
 
 class EventMgr:
@@ -203,8 +175,7 @@ class EventMgr:
         event_value : Any
             The object returned from the middleware for this event.
         """
-        for event in self.event_list:
-            event.process(event_name, event_value)
+        pass
 
     async def wait_for(
         self, event_name: str, check: CheckFunction, timeout: Optional[float]
@@ -225,18 +196,7 @@ class EventMgr:
         Any
             What the Discord API returns for this event.
         """
-
-        event = _Event(event_name, check)
-        self.event_list.append(event)
-
-        try:
-            await _wait_for(event.wait(), timeout=timeout)
-        except TimeoutError:
-            raise PincerTimeoutError(
-                "wait_for() timed out while waiting for an event."
-            )
-        self.event_list.remove(event)
-        return event.return_value
+        pass
 
     async def loop_for(
         self,
@@ -264,39 +224,4 @@ class EventMgr:
         Any
             What the Discord API returns for this event.
         """
-
-        loop_mgr = _LoopMgr(event_name, check)
-        self.event_list.append(loop_mgr)
-
-        while True:
-            start_time = self.loop.time()
-
-            try:
-                yield await _wait_for(
-                    loop_mgr.get_next(),
-                    timeout=_lowest_value(loop_timeout, iteration_timeout),
-                )
-
-            except TimeoutError:
-                # Loop timed out. Loop through the remaining events received
-                # before the timeout.
-                loop_mgr.can_expand = False
-                try:
-                    while True:
-                        yield await loop_mgr.get_next()
-                except _LoopEmptyError:
-                    raise PincerTimeoutError(
-                        "loop_for() timed out while waiting for an event"
-                    )
-
-            # `not` can't be used here because there is a check for
-            # `loop_timeout == 0`
-            if loop_timeout is not None:
-                loop_timeout -= self.loop.time() - start_time
-
-                # loop_timeout can be below 0 if the user's code in the for loop
-                # takes longer than the time left in loop_timeout
-                if loop_timeout <= 0:
-                    raise PincerTimeoutError(
-                        "loop_for() timed out while waiting for an event"
-                    )
+        pass

@@ -37,12 +37,8 @@ async def guild_member_remove_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.guild.GuildMemberRemoveEvent`]
         ``on_guild_member_remove`` and a ``GuildMemberRemoveEvent``
     """
-
-    return (
-        "on_guild_member_remove",
-        GuildMemberRemoveEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return guild_member_remove_middleware
+    pass

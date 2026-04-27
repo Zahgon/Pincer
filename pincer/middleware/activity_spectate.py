@@ -38,8 +38,8 @@ async def activity_spectate_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.event.activity.ActivitySpectateEvent`]
         ``on_activity_spectate`` and an ``ActivitySpectateEvent``
     """  # noqa: E501
-    return "on_activity_spectate", ActivitySpectateEvent.from_dict(payload.data)
+    pass
 
 
 def export() -> Coro:
-    return activity_spectate_middleware
+    pass

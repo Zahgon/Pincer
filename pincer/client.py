@@ -134,26 +134,7 @@ def event_middleware(call: str, *, override: bool = False):
     """
 
     def decorator(func: Coro):
-        if override:
-            _log.warning(
-                "Middleware overriding has been enabled for `%s`."
-                " This might cause unexpected behavior.",
-                call,
-            )
-
-        if not override and callable(_events.get(call)):
-            raise RuntimeError(
-                f"Middleware event with call `{call}` has "
-                "already been registered"
-            )
-
-        async def wrapper(cls, gateway: Gateway, payload: GatewayDispatch):
-            _log.debug("`%s` middleware has been invoked", call)
-
-            return await func(cls, gateway, payload)
-
-        _events[call] = wrapper
-        return wrapper
+        pass
 
     return decorator
 
@@ -205,14 +186,7 @@ class Client(Interactable, CogManager):
         reconnect: bool = True,
     ):
         def sigint_handler(_signal, _frame):
-            _log.info("SIGINT received, shutting down...")
-
-            # A print statement to make sure the user sees the message
-            print("Closing the client loop, this can take a few seconds...")
-
-            create_task(self.http.close())
-            if self.loop.is_running():
-                self.loop.stop()
+            pass
 
         signal.signal(signal.SIGINT, sigint_handler)
 
@@ -258,9 +232,7 @@ class Client(Interactable, CogManager):
         Get a list of chat command calls which have been registered in
         the :class:`~pincer.commands.ChatCommandHandler`\\.
         """
-        return [
-            cmd.metadata.name for cmd in ChatCommandHandler.register.values()
-        ]
+        pass
 
     @property
     def guild_ids(self) -> List[Snowflake]:
@@ -271,7 +243,7 @@ class Client(Interactable, CogManager):
         -------
         List[:class:`pincer.utils.snowflake.Snowflake`]
         """
-        return self.guilds.keys()
+        pass
 
     @staticmethod
     def event(coroutine: Coro):
@@ -322,30 +294,7 @@ class Client(Interactable, CogManager):
         InvalidEventName
             If the function name is not a valid event (on_x)
         """
-        if not iscoroutinefunction(coroutine) and not isasyncgenfunction(
-            coroutine
-        ):
-            raise TypeError(
-                "Any event which is registered must be a coroutine function"
-            )
-
-        name: str = coroutine.__name__.lower()
-
-        if not name.startswith("on_"):
-            raise InvalidEventName(
-                f"The event named `{name}` must start with `on_`"
-            )
-
-        if name == "on_command_error" and _events.get(name):
-            raise InvalidEventName(
-                f"The `{name}` event can only exist once. This is because "
-                "it gets treated as a command and can have a response."
-            )
-
-        event = InteractableStructure(call=coroutine)
-
-        _events[name].append(event)
-        return event
+        pass
 
     @staticmethod
     def get_event_coro(
@@ -362,17 +311,7 @@ class Client(Interactable, CogManager):
         -------
         List[Optional[:class:`~pincer.objects.app.command.InteractableStructure`[None]]]
         """
-        calls = _events.get(name.strip().lower())
-
-        return (
-            []
-            if not calls
-            else [
-                call
-                for call in calls
-                if isinstance(call, InteractableStructure)
-            ]
-        )
+        pass
 
     @staticmethod
     def execute_event(
@@ -391,31 +330,17 @@ class Client(Interactable, CogManager):
         \\*\\*kwargs:
             The named arguments for the event.
         """
-
-        for event in events:
-            call_args = args
-            if should_pass_cls(event.call):
-                call_args = (
-                    event.manager,
-                    *remove_none(args),
-                )
-
-            if should_pass_gateway(event.call):
-                call_args = (call_args[0], gateway, *call_args[1:])
-
-            ensure_future(event.call(*call_args, **kwargs))
+        pass
 
     def run(self):
         """Start the bot."""
-        ensure_future(self.start_shard(0, 1), loop=self.loop)
-        self.loop.run_forever()
+        pass
 
     def run_autosharded(self):
         """
         Runs the bot with the amount of shards specified by the Discord gateway.
         """
-        num_shards = self.gateway.shards
-        return self.run_shards(range(num_shards), num_shards)
+        pass
 
     def run_shards(self, shards: Iterable, num_shards: int):
         """
@@ -426,10 +351,7 @@ class Client(Interactable, CogManager):
         num_shards: int
             The total amount of shards.
         """
-        for shard in shards:
-            ensure_future(self.start_shard(shard, num_shards), loop=self.loop)
-
-        self.loop.run_forever()
+        pass
 
     async def start_shard(self, shard: int, num_shards: int):
         """|coro|
@@ -442,27 +364,7 @@ class Client(Interactable, CogManager):
         num_shards : int
             The total number of shards.
         """
-
-        gateway = Gateway(
-            self.token,
-            intents=self.intents,
-            url=self.gateway.url,
-            shard=shard,
-            num_shards=num_shards,
-        )
-        await gateway.init_session()
-
-        gateway.append_handlers(
-            {
-                # Gets triggered on all events
-                -1: partial(self.payload_event_handler, gateway),
-                # Use this event handler for opcode 0.
-                0: partial(self.event_handler, gateway),
-            }
-        )
-
-        self.shards[gateway.shard] = gateway
-        create_task(gateway.start_loop())
+        pass
 
     def get_shard(
         self,
@@ -485,15 +387,7 @@ class Client(Interactable, CogManager):
             The number of shards. If no number is provided, the value will default to
             the num_shards for the first started shard. |default| :data:`None`
         """
-        if not self.shards:
-            raise GatewayConnectionError(
-                "The client has never connected to a gateway"
-            )
-        if guild_id is None:
-            return self.shards[0]
-        if num_shards is None:
-            num_shards = next(iter(self.shards.values())).num_shards
-        return self.shards[calculate_shard_id(guild_id, num_shards)]
+        pass
 
     @property
     def is_closed(self) -> bool:
@@ -503,7 +397,7 @@ class Client(Interactable, CogManager):
         bool
             Whether the bot is closed.
         """
-        return self.loop.is_running()
+        pass
 
     def close(self):
         """
@@ -555,29 +449,7 @@ class Client(Interactable, CogManager):
         RuntimeError
             Middleware has not been registered
         """
-        ware: MiddlewareType = _events.get(key)
-        next_call, arguments, params = ware, [], {}
-
-        if iscoroutinefunction(ware):
-            extractable = await ware(self, gateway, payload, *args, **kwargs)
-
-            if not isinstance(extractable, tuple):
-                raise RuntimeError(
-                    f"Return type from `{key}` middleware must be tuple. "
-                )
-
-            next_call = get_index(extractable, 0, "")
-            ret_object = get_index(extractable, 1)
-
-        if next_call is None:
-            raise RuntimeError(f"Middleware `{key}` has not been registered.")
-
-        if next_call.startswith("on_"):
-            return (next_call, ret_object)
-
-        return await self.handle_middleware(
-            payload, next_call, gateway, *arguments, **params
-        )
+        pass
 
     async def execute_error(
         self,
@@ -603,10 +475,7 @@ class Client(Interactable, CogManager):
         error
             if ``call := self.get_event_coro(name)`` is :data:`False`
         """
-        if calls := self.get_event_coro(name):
-            self.execute_event(calls, gateway, error, *args, **kwargs)
-        else:
-            raise error
+        pass
 
     async def process_event(
         self, name: str, payload: GatewayDispatch, gateway: Gateway
@@ -625,15 +494,7 @@ class Client(Interactable, CogManager):
             required data for the client to know what event it is and
             what specifically happened.
         """
-        try:
-            key, args = await self.handle_middleware(payload, name, gateway)
-            self.event_mgr.process_events(key, args)
-
-            if calls := self.get_event_coro(key):
-                self.execute_event(calls, gateway, args)
-
-        except Exception as e:
-            await self.execute_error(e, gateway)
+        pass
 
     async def event_handler(self, gateway: Gateway, payload: GatewayDispatch):
         """|coro|
@@ -647,7 +508,7 @@ class Client(Interactable, CogManager):
             required data for the client to know what event it is and
             what specifically happened.
         """
-        await self.process_event(payload.event_name.lower(), payload, gateway)
+        pass
 
     async def payload_event_handler(
         self, gateway: Gateway, payload: GatewayDispatch
@@ -663,7 +524,7 @@ class Client(Interactable, CogManager):
             required data for the client to know what event it is and
             what specifically happened.
         """
-        await self.process_event("payload", payload, gateway)
+        pass
 
     @overload
     async def create_guild(
@@ -720,8 +581,7 @@ class Client(Interactable, CogManager):
         ...
 
     async def create_guild(self, name: str, **kwargs) -> Guild:
-        g = await self.http.post("guilds", data={"name": name, **kwargs})
-        return await self.get_guild(g["id"])
+        pass
 
     async def get_guild_template(self, code: str) -> GuildTemplate:
         """|coro|
@@ -737,9 +597,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.guild.template.GuildTemplate`
             The guild template
         """
-        return GuildTemplate.from_dict(
-            await self.http.get(f"guilds/templates/{code}")
-        )
+        pass
 
     async def create_guild_from_template(
         self, template: GuildTemplate, name: str, icon: Optional[str] = None
@@ -761,12 +619,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.guild.guild.Guild`
             The created guild
         """
-        return Guild.from_dict(
-            await self.http.post(
-                f"guilds/templates/{template.code}",
-                data={"name": name, "icon": icon},
-            )
-        )
+        pass
 
     async def wait_for(
         self,
@@ -790,7 +643,7 @@ class Client(Interactable, CogManager):
         Any
             What the Discord API returns for this event.
         """
-        return await self.event_mgr.wait_for(event_name, check, timeout)
+        pass
 
     def loop_for(
         self,
@@ -818,9 +671,7 @@ class Client(Interactable, CogManager):
         Any
             What the Discord API returns for this event.
         """
-        return self.event_mgr.loop_for(
-            event_name, check, iteration_timeout, loop_timeout
-        )
+        pass
 
     async def get_guild(self, guild_id: int, with_count: bool = False) -> Guild:
         """|coro|
@@ -842,7 +693,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.guild.guild.Guild`
             The guild object.
         """
-        return await Guild.from_id(self, guild_id, with_count)
+        pass
 
     async def get_user(self, _id: int) -> User:
         """|coro|
@@ -860,7 +711,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.user.user.User`
             The user object.
         """
-        return await User.from_id(self, _id)
+        pass
 
     async def get_role(self, guild_id: int, role_id: int) -> Role:
         """|coro|
@@ -879,7 +730,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.guild.role.Role`
             A Role object.
         """
-        return await Role.from_id(self, guild_id, role_id)
+        pass
 
     async def get_channel(self, _id: int) -> Channel:
         """|coro|
@@ -899,7 +750,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.guild.channel.Channel`
             A Channel object.
         """
-        return await Channel.from_id(self, _id)
+        pass
 
     async def get_message(
         self, _id: Snowflake, channel_id: Snowflake
@@ -919,8 +770,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.message.user_message.UserMessage`
             The message object.
         """
-
-        return await UserMessage.from_id(self, _id, channel_id)
+        pass
 
     async def get_webhook(
         self, id: Snowflake, token: Optional[str] = None
@@ -941,7 +791,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.guild.webhook.Webhook`
             A Webhook object.
         """
-        return await Webhook.from_id(self, id, token)
+        pass
 
     async def get_current_user(self) -> User:
         """|coro|
@@ -956,7 +806,7 @@ class Client(Interactable, CogManager):
         -------
         :class:`~pincer.objects.user.user.User`
         """
-        return User.from_dict(await self.http.get("users/@me"))
+        pass
 
     async def modify_current_user(
         self, username: Optional[str] = None, avatar: Optional[File] = None
@@ -980,13 +830,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.user.user.User`
             Current modified user
         """
-
-        avatar = avatar.uri if avatar else avatar
-
-        user = await self.http.patch(
-            "users/@me", remove_none({"username": username, "avatar": avatar})
-        )
-        return User.from_dict(user)
+        pass
 
     async def get_current_user_guilds(
         self,
@@ -1012,15 +856,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.guild.guild.Guild`
             A Partial Guild that the user is in
         """
-        guilds = await self.http.get(
-            "users/@me/guilds?"
-            + (f"{before=}&" if before else "")
-            + (f"{after=}&" if after else "")
-            + (f"{limit=}&" if limit else "")
-        )
-
-        for guild in guilds:
-            yield Guild.from_dict(guild)
+        pass
 
     async def leave_guild(self, _id: Snowflake):
         """|coro|
@@ -1031,8 +867,7 @@ class Client(Interactable, CogManager):
         _id : :class:`~pincer.utils.snowflake.Snowflake`
             the id of the guild that the bot will leave
         """
-        await self.http.delete(f"users/@me/guilds/{_id}")
-        self._client.guilds.pop(_id, None)
+        pass
 
     async def create_group_dm(
         self, access_tokens: List[str], nicks: Dict[Snowflake, str]
@@ -1055,12 +890,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.guild.channel.GroupDMChannel`
             group DM channel created
         """
-        channel = await self.http.post(
-            "users/@me/channels",
-            {"access_tokens": access_tokens, "nicks": nicks},
-        )
-
-        return GroupDMChannel.from_dict(channel)
+        pass
 
     async def get_connections(self) -> AsyncIterator[Connection]:
         """|coro|
@@ -1072,9 +902,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.user.connection.Connections`
             the connection objects
         """
-        connections = await self.http.get("users/@me/connections")
-        for conn in connections:
-            yield Connection.from_dict(conn)
+        pass
 
     async def sticker_packs(self) -> AsyncIterator[StickerPack]:
         """|coro|
@@ -1085,9 +913,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.message.sticker.StickerPack`
             a sticker pack
         """
-        packs = await self.http.get("sticker-packs")
-        for pack in packs:
-            yield StickerPack.from_dict(pack)
+        pass
 
     async def create_stage(
         self,
@@ -1114,16 +940,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.guild.stage.StageInstance`
             The Stage instance created
         """
-
-        data = {
-            "channel_id": channel_id,
-            "topic": topic,
-            "privacy_level": privacy_level,
-        }
-
-        return await self.http.post(  # type: ignore
-            "stage-instances", remove_none(data), headers={"reason": reason}
-        )
+        pass
 
     async def get_stage(self, _id: int) -> StageInstance:
         """|coro|
@@ -1139,7 +956,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.guild.stage.StageInstance`
             The stage instance
         """
-        return await StageInstance.from_id(self, _id)
+        pass
 
     async def modify_stage(
         self,
@@ -1163,12 +980,7 @@ class Client(Interactable, CogManager):
         reason : Optional[:class:`str`]
             The reason for the modification
         """
-
-        await self.http.patch(
-            f"stage-instances/{_id}",
-            remove_none({"topic": topic, "privacy_level": privacy_level}),
-            headers={"reason": reason},
-        )
+        pass
 
     async def delete_stage(self, _id: int, reason: Optional[str] = None):
         """|coro|
@@ -1182,9 +994,7 @@ class Client(Interactable, CogManager):
         reason : Optional[:class:`str`]
             The reason for the deletion
         """
-        await self.http.delete(
-            f"stage-instances/{_id}", headers={"reason": reason}
-        )
+        pass
 
     async def crosspost_message(
         self, channel_id: int, message_id: int
@@ -1209,10 +1019,7 @@ class Client(Interactable, CogManager):
         :class:`~pincer.objects.message.UserMessage`
             The crossposted message
         """
-
-        return await self._http.post(
-            f"channels/{channel_id}/{message_id}/crosspost"
-        )
+        pass
 
 
 Bot = Client

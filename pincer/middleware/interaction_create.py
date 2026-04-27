@@ -47,70 +47,13 @@ def get_command_from_registry(interaction: Interaction):
     :class:`~pincer.exceptions.InteractionDoesNotExist`
         The command is not registered
     """
-
-    name: str = interaction.data.name
-    group = None
-    sub_group = None
-
-    options = interaction.data.options
-
-    if interaction.data.options:
-        option = options[0]
-        if option.type == 1:
-            group = name
-            name = option.name
-        elif option.type == 2:
-            group = interaction.data.name
-            sub_group = option.name
-            name = option.options[0].name
-
-    with suppress(KeyError):
-        return ChatCommandHandler.register[
-            _hash_app_command_params(
-                name, MISSING, interaction.data.type, group, sub_group
-            )
-        ]
-
-    with suppress(KeyError):
-        return ChatCommandHandler.register[
-            _hash_app_command_params(
-                name,
-                interaction.guild_id,
-                interaction.data.type,
-                group,
-                sub_group,
-            )
-        ]
-
-    raise InteractionDoesNotExist(
-        f"No command is registered for {interaction.data.name} with type"
-        f" {interaction.data.type}"
-    )
+    pass
 
 
 def get_call(
     self: Client, interaction: Interaction
 ) -> Optional[Tuple[Coro, Any]]:
-    if interaction.type == InteractionType.APPLICATION_COMMAND:
-        command = get_command_from_registry(interaction)
-        if command is None:
-            return None
-        # Only application commands can be throttled
-        self.throttler.handle(command)
-        return command.call, command.manager
-    elif interaction.type == InteractionType.MESSAGE_COMPONENT:
-        command = ComponentHandler.register.get(interaction.data.custom_id)
-        return command.call, command.manager
-    elif interaction.type == InteractionType.AUTOCOMPLETE:
-        # TODO: Implement autocomplete
-        raise NotImplementedError(
-            "Handling for autocomplete is not implemented yet."
-        )
-    elif interaction.type == InteractionType.MODAL:
-        # TODO: Implement modals
-        raise NotImplementedError(
-            "Handling for modals is not implemented yet."
-        )
+    pass
 
 
 async def interaction_response_handler(
@@ -137,27 +80,7 @@ async def interaction_response_handler(
     \\*\\*kwargs :
         The arguments to be passed to the command.
     """
-    # Prevent args from being mutated unexpectedly
-    args = copy(args)
-
-    if should_pass_ctx(*get_signature_and_params(command)):
-        args.insert(0, context)
-
-    if should_pass_cls(command):
-        args.insert(0, manager or self)
-
-    if isasyncgenfunction(command):
-        message = command(*args, **kwargs)
-
-        async for msg in message:
-            if interaction.has_replied:
-                await interaction.followup(msg)
-            else:
-                await interaction.reply(msg)
-    else:
-        message = await command(*args, **kwargs)
-        if not interaction.has_replied:
-            await interaction.reply(message)
+    pass
 
 
 async def interaction_handler(
@@ -180,70 +103,7 @@ async def interaction_handler(
     command : :class:`~pincer.utils.types.Coro`
         The coroutine which will be seen as a command.
     """
-    sig, _ = get_signature_and_params(command)
-
-    defaults = {
-        key: value.default
-        for key, value in sig.items()
-        if value.default is not _empty
-    }
-    params = {}
-
-    def get_options_from_command(options):
-        if not options:
-            return options
-        if options[0].type == 1:
-            return options[0].options
-        if options[0].type == 2:
-            return get_options_from_command(options[0].options)
-        return options
-
-    options = get_options_from_command(interaction.data.options)
-
-    if options is not MISSING:
-        params = {opt.name: opt.value for opt in options}
-
-    args = []
-
-    if interaction.data.type == AppCommandType.USER:
-        # Add User and Member args
-        user = next(iter(interaction.data.resolved.users.values()))
-
-        if members := interaction.data.resolved.members:
-            member = next(iter(members.values()))
-            member.set_user_data(user)
-            args.append(member)
-        else:
-            args.append(user)
-
-    elif interaction.data.type == AppCommandType.MESSAGE:
-        # Add Message to args
-        args.append(next(iter(interaction.data.resolved.messages.values())))
-
-    if interaction.data.values:
-        args.append(interaction.data.values)
-
-    kwargs = {**defaults, **params}
-
-    try:
-        await interaction_response_handler(
-            self, command, manager, context, interaction, args, kwargs
-        )
-    except Exception as e:
-        if coro := get_index(self.get_event_coro("on_command_error"), 0):
-            try:
-                await interaction_response_handler(
-                    self,
-                    coro.call,
-                    coro.manager,
-                    context,
-                    interaction,
-                    [e, *args],
-                    kwargs,
-                )
-            except Exception as e:
-                raise e
-        raise e
+    pass
 
 
 async def interaction_create_middleware(
@@ -270,14 +130,8 @@ async def interaction_create_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.app.interactions.Interaction`]
         ``on_interaction_create`` and an ``Interaction``
     """
-    interaction: Interaction = Interaction.from_dict(payload.data)
-    call, manager = get_call(self, interaction)
-    context = interaction.get_message_context()
-
-    await interaction_handler(self, interaction, context, call, manager)
-
-    return "on_interaction_create", interaction
+    pass
 
 
 def export() -> Coro:
-    return interaction_create_middleware
+    pass

@@ -78,10 +78,7 @@ class AllowedMentions(APIObject):
 
     def to_dict(self):
         def get_str_id(obj: Union[Snowflake, User, Role]) -> str:
-            if hasattr(obj, "id"):
-                obj = obj.id
-
-            return str(obj)
+            pass
 
         return {
             "parse": self.parse,
@@ -385,8 +382,7 @@ class UserMessage(APIObject, GuildProperty, ChannelProperty):
         :class:`~pincer.objects.message.user_message.UserMessage`
             The message object.
         """
-        msg = await client.http.get(f"channels/{channel_id}/messages/{_id}")
-        return cls.from_dict(msg)
+        pass
 
     async def crosspost(self) -> UserMessage:
         """|coro|
@@ -402,7 +398,7 @@ class UserMessage(APIObject, GuildProperty, ChannelProperty):
         :class:`~pincer.objects.message.UserMessage`
             The crossposted message
         """
-        return await self._client.crosspost_message(self.channel_id, self.id)
+        pass
 
     def __str__(self):
         return self.content
@@ -414,12 +410,7 @@ class UserMessage(APIObject, GuildProperty, ChannelProperty):
         updated. This function can be run to get the most recent version of the
         message object.
         """
-
-        return self.from_dict(
-            await self._http.get(
-                f"/channels/{self.channel_id}/messages/{self.id}"
-            )
-        )
+        pass
 
     async def react(self, emoji: str):
         """|coro|
@@ -433,10 +424,7 @@ class UserMessage(APIObject, GuildProperty, ChannelProperty):
         emoji: :class:`str`
             Character for emoji. Does not need to be URL encoded.
         """
-
-        await self._http.put(
-            f"/channels/{self.channel_id}/messages/{self.id}/reactions/{emoji}/@me"
-        )
+        pass
 
     async def unreact(self, emoji: str):
         """|coro|
@@ -448,10 +436,7 @@ class UserMessage(APIObject, GuildProperty, ChannelProperty):
         emoji: :class:`str`
             Character for emoji. Does not need to be URL encoded.
         """
-
-        await self._http.delete(
-            f"/channels/{self.channel_id}/messages/{self.id}/reactions/{emoji}/@me"
-        )
+        pass
 
     async def remove_user_reaction(self, emoji: str, user_id: Snowflake):
         """|coro|
@@ -466,11 +451,7 @@ class UserMessage(APIObject, GuildProperty, ChannelProperty):
         user_id: :class:`~pincer.utils.snowflake.Snowflake`
             User ID
         """
-
-        await self._http.delete(
-            f"/channels/{self.channel_id}/messages/{self.id}/reactions/{emoji}"
-            f"/{user_id}"
-        )
+        pass
 
     def get_reactions(
         self, emoji: str, after: Snowflake = 0, limit=25
@@ -491,13 +472,7 @@ class UserMessage(APIObject, GuildProperty, ChannelProperty):
             Max number of users to return (1-100).
             |default| ``25``
         """
-        return APIDataGen(
-            User,
-            self._http.get(
-                f"/channels/{self.channel_id}/messages/{self.id}/reactions/{emoji}",
-                params={"after": after, "limit": limit},
-            ),
-        )
+        pass
 
     async def remove_all_reactions(self):
         """|coro|
@@ -505,10 +480,7 @@ class UserMessage(APIObject, GuildProperty, ChannelProperty):
         Delete all reactions on a message. Requires the ``MANAGE_MESSAGES``
         intent.
         """
-
-        await self._http.delete(
-            f"/channels/{self.channel_id}/messages/{self.id}/reactions"
-        )
+        pass
 
     async def remove_emoji(self, emoji):
         """|coro|
@@ -521,10 +493,7 @@ class UserMessage(APIObject, GuildProperty, ChannelProperty):
         emoji: :class:`str`
             Character for emoji. Does not need to be URL encoded.
         """
-
-        await self._http.delete(
-            f"/channels/{self.channel_id}/messages/{self.id}/reactions/{emoji}"
-        )
+        pass
 
     # TODO: Implement file (https://discord.dev/resources/channel#edit-message)
     async def edit(

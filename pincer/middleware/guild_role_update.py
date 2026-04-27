@@ -35,18 +35,8 @@ async def guild_role_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.guild.GuildRoleUpdateEvent`]
         ``on_guild_role_update`` and a ``GuildRoleUpdateEvent``
     """
-
-    event = GuildRoleUpdateEvent.from_dict(payload.data)
-    guild = self.guilds.get(event.guild_id)
-
-    if guild:
-        guild.roles = [
-            role if role.id != event.role.id else event.role
-            for role in guild.roles
-        ]
-
-    return ("on_guild_role_update", event)
+    pass
 
 
 def export() -> Coro:
-    return guild_role_update_middleware
+    pass

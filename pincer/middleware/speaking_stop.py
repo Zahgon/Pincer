@@ -35,8 +35,8 @@ async def speaking_stop_middleware(
     Tuple[:class:`str`, :class:`Snowflake`]
         ``on_speaking_stop`` and a ``Snowflake`` (user_id)
     """
-    return ("on_speaking_stop", SpeakingStopEvent.from_dict(payload.data))
+    pass
 
 
 def export() -> Coro:
-    return speaking_stop_middleware
+    pass

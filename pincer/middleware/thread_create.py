@@ -34,18 +34,8 @@ async def thread_create_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.guild.channel.Channel`]
         ``on_thread_create`` and an ``Channel``
     """
-
-    channel: Channel = Channel.from_dict(payload.data)
-
-    if self.guilds[channel.guild_id].threads:
-        self.guilds[channel.guild_id].threads.append(channel)
-    else:
-        self.guilds[channel.guild_id].threads = [channel]
-
-    self.channels[channel.id] = channel
-
-    return "on_thread_create", channel
+    pass
 
 
 def export():
-    return thread_create_middleware
+    pass

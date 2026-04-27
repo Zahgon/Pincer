@@ -35,18 +35,8 @@ async def message_reaction_add_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.message.MessageReactionAddEvent`]
         ``on_message_reaction_add`` and an ``MessageReactionAddEvent``
     """  # noqa: E501
-
-    return (
-        "on_message_reaction_add",
-        MessageReactionAddEvent.from_dict(
-            {
-                "member": GuildMember.from_dict(payload.data.pop("member")),
-                "emoji": Emoji.from_dict(payload.data.pop("emoji")),
-                **payload.data,
-            }
-        ),
-    )
+    pass
 
 
 def export():
-    return message_reaction_add_middleware
+    pass

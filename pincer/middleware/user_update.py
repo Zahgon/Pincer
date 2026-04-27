@@ -35,8 +35,8 @@ async def user_update_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.user.user.User`]
         ``on_user_update`` and a ``User``
     """
-    return ("on_user_update", User.from_dict(payload.data))
+    pass
 
 
 def export() -> Coro:
-    return user_update_middleware
+    pass

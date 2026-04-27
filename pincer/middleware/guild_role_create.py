@@ -35,15 +35,8 @@ async def guild_role_create_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.guild.GuildRoleCreateEvent`]
         ``on_guild_role_create`` and a ``GuildRoleCreateEvent``
     """  # noqa: E501
-
-    event = GuildRoleCreateEvent.from_dict(payload.data)
-    guild = self.guilds.get(event.guild_id)
-
-    if guild:
-        guild.roles.append(event.role)
-
-    return ("on_guild_role_create", event)
+    pass
 
 
 def export() -> Coro:
-    return guild_role_create_middleware
+    pass

@@ -35,11 +35,8 @@ async def voice_channel_select_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.voice.VoiceChannelSelectEvent`]
         ``on_voice_channel_select`` and a ``VoiceChannelSelectEvent``
     """  # noqa: E501
-    return (
-        "on_voice_channel_select",
-        VoiceChannelSelectEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return voice_channel_select_middleware
+    pass

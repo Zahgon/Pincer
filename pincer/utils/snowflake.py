@@ -58,7 +58,7 @@ class Snowflake(int):
         string: :class:`str`
             The snowflake as a string.
         """
-        return Snowflake(int(string))
+        pass
 
     @property
     def timestamp(self) -> int:
@@ -70,20 +70,20 @@ class Snowflake(int):
     @property
     def worker_id(self) -> int:
         """:class:`int`: Internal worker ID"""
-        return (self >> 17) % 16
+        pass
 
     @property
     def process_id(self) -> int:
         """:class:`int`: Internal process ID"""
-        return (self >> 12) % 16
+        pass
 
     @property
     def increment(self) -> int:
         """:class:`int`: For every ID that is generated on that process,
         this number is incremented.
         """
-        return self % 2048
+        pass
 
     @property
     def unix(self) -> int:
-        return self.timestamp + 1420070400000
+        pass

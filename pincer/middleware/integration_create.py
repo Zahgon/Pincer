@@ -35,11 +35,8 @@ async def integration_create_middleware(
     Tuple[:class:`str`, :class:`~pincer.events.integration.IntegrationCreateEvent`]
         ``on_integration_create`` and an ``IntegrationCreateEvent``
     """  # noqa: E501
-    return (
-        "on_integration_create",
-        IntegrationCreateEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return integration_create_middleware
+    pass

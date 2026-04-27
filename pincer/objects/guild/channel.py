@@ -189,7 +189,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
 
     @property
     def mention(self):
-        return f"<#{self.id}>"
+        pass
 
     @classmethod
     async def from_id(cls: type[C], client: Client, channel_id: int) -> C:
@@ -212,12 +212,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         :class:`~pincer.objects.guild.channel.Channel`
             The channel object.
         """
-        data = (await client.http.get(f"channels/{channel_id}")) or {}
-
-        data.update({"type": ChannelType(data.pop("type"))})
-
-        channel_cls = _channel_type_map.get(data["type"], Channel)
-        return channel_cls.from_dict(data)
+        pass
 
     @overload
     async def edit(
@@ -294,11 +289,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         reason: Optional[:class:`str`]
             The reason of the channel permission edit.
         """
-        await self._http.put(
-            f"channels/{self.id}/permissions/{overwrite.id}",
-            headers={"X-Audit-Log-Reason": reason},
-            data={"allow": allow, "deny": deny, "type": type},
-        )
+        pass
 
     async def delete_permission(
         self, overwrite: Overwrite, reason: Optional[str] = None
@@ -314,10 +305,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         reason: Optional[:class:`str`]
             The reason of the channel permission delete.
         """
-        await self._http.delete(
-            f"channels/{self.id}/permissions/{overwrite.id}",
-            headers={"X-Audit-Log-Reason": reason},
-        )
+        pass
 
     async def follow_news_channel(
         self, webhook_channel_id: Snowflake
@@ -337,12 +325,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         :class:`~pincer.objects.guild.channel.NewsChannel`
             The followed channel object.
         """
-        return NewsChannel.from_dict(
-            self._http.post(
-                f"channels/{self.id}/followers",
-                data={"webhook_channel_id": webhook_channel_id},
-            )
-        )
+        pass
 
     async def trigger_typing_indicator(self):
         """|coro|
@@ -352,7 +335,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         seconds, this endpoint may be called to let the user know that the bot
         is processing their message.
         """
-        await self._http.post(f"channels/{self.id}/typing")
+        pass
 
     def get_pinned_messages(self) -> APIDataGen[UserMessage]:
         """|coro|
@@ -364,9 +347,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         :class:`AsyncIterator[:class:`~pincer.objects.guild.message.UserMessage`]`
             An iterator of pinned messages.
         """
-        return APIDataGen(
-            UserMessage, self._http.get(f"channels/{self.id}/pins")
-        )
+        pass
 
     async def pin_message(
         self, message: UserMessage, reason: Optional[str] = None
@@ -380,10 +361,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         reason: Optional[:class:`str`]
             The reason of the channel message pin.
         """
-        await self._http.put(
-            f"channels/{self.id}/pins/{message.id}",
-            headers={"X-Audit-Log-Reason": reason},
-        )
+        pass
 
     async def unpin_message(
         self, message: UserMessage, reason: Optional[str] = None
@@ -396,10 +374,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         reason: Optional[:class:`str`]
             The reason of the channel message unpin.
         """
-        await self._http.delete(
-            f"channels/{self.id}/pins/{message.id}",
-            headers={"X-Audit-Log-Reason": reason},
-        )
+        pass
 
     async def group_dm_add_recipient(
         self,
@@ -420,10 +395,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         nick: Optional[:class:`str`]
             The nickname of the user being added.
         """
-        await self._http.put(
-            f"channels/{self.id}/recipients/{user.id}",
-            data={"access_token": access_token, "nick": nick},
-        )
+        pass
 
     async def group_dm_remove_recipient(self, user: User):
         """|coro|
@@ -434,7 +406,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         user: :class:`~pincer.objects.user.User`
             The user to remove.
         """
-        await self._http.delete(f"channels/{self.id}/recipients/{user.id}")
+        pass
 
     async def bulk_delete_messages(
         self, messages: List[Snowflake], reason: Optional[str] = None
@@ -455,11 +427,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         reason: Optional[:class:`str`]
             The reason of the channel bulk delete.
         """
-        await self._http.post(
-            f"channels/{self.id}/messages/bulk_delete",
-            headers={"X-Audit-Log-Reason": reason},
-            data={"messages": messages},
-        )
+        pass
 
     async def delete(
         self,
@@ -524,14 +492,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         :class:`~.pincer.objects.message.user_message.UserMessage`
             The message that was sent.
         """
-        content_type, data = convert_message(self._client, message).serialize()
-
-        resp = await self._http.post(
-            f"channels/{self.id}/messages", data, content_type=content_type
-        )
-        msg = UserMessage.from_dict(resp)
-        self.__post_sent(msg)
-        return msg
+        pass
 
     def get_webhooks(self) -> APIDataGen[Webhook]:
         """|coro|
@@ -542,9 +503,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         -------
         AsyncGenerator[:class:`~.pincer.objects.guild.webhook.Webhook`, None]
         """
-        return APIDataGen(
-            Webhook, self._http.get(f"channels/{self.id}/webhooks")
-        )
+        pass
 
     def get_invites(self) -> APIDataGen[Invite]:
         """|coro|
@@ -556,7 +515,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         AsyncIterator[:class:`~pincer.objects.guild.invite.Invite`]
             Invites iterator.
         """
-        return APIDataGen(Invite, self._http.get(f"channels/{self.id}/invites"))
+        pass
 
     async def create_invite(
         self,
@@ -611,21 +570,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         :class:`~pincer.objects.guild.invite.Invite`
             The invite object.
         """
-        return Invite.from_dict(
-            await self._http.post(
-                f"channels/{self.id}/invites",
-                headers={"X-Audit-Log-Reason": reason},
-                data={
-                    "max_age": max_age,
-                    "max_uses": max_uses,
-                    "temporary": temporary,
-                    "unique": unique,
-                    "target_type": target_type,
-                    "target_user_id": target_user_id,
-                    "target_application_id": target_application_id,
-                },
-            )
-        )
+        pass
 
     async def list_active_threads(self) -> ThreadsResponse:
         """|coro|
@@ -637,9 +582,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         :class:`~pincer.objects.channel.ThreadsResponse`
             The response object.
         """
-        return ThreadsResponse.from_dict(
-            self._http.get(f"channels/{self.id}/threads/active")
-        )
+        pass
 
     async def list_public_archived_threads(
         self, before: Optional[Timestamp] = None, limit: Optional[int] = None
@@ -666,12 +609,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         :class:`~pincer.objects.channel.ThreadsResponse`
             The response object.
         """
-        return ThreadsResponse.from_dict(
-            await self._http.get(
-                f"channels/{self.id}/threads/archived/public",
-                params={"before": before, "limit": limit},
-            )
-        )
+        pass
 
     async def list_private_archived_threads(
         self, before: Optional[Timestamp] = None, limit: Optional[int] = None
@@ -696,12 +634,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         :class:`~pincer.objects.channel.ThreadsResponse`
             The response object.
         """
-        return ThreadsResponse.from_dict(
-            await self._http.get(
-                f"channels/{self.id}/threads/archived/private",
-                params={"before": before, "limit": limit},
-            )
-        )
+        pass
 
     async def list_joined_private_archived_threads(
         self, before: Optional[Timestamp] = None, limit: Optional[int] = None
@@ -726,13 +659,7 @@ class Channel(APIObject, GuildProperty):  # noqa E501
         :class:`~pincer.objects.channel.ThreadsResponse`
             The response object.
         """
-
-        return ThreadsResponse.from_dict(
-            self._http.get(
-                f"channels/{self.id}/users/@me/threads/archived/private",
-                params={"before": before, "limit": limit},
-            )
-        )
+        pass
 
     def __str__(self):
         """return the discord tag when object gets used as a string."""
@@ -787,9 +714,7 @@ class TextChannel(Channel):
         :class:`~pincer.objects.message.user_message.UserMessage`
             The requested message.
         """
-        return UserMessage.from_dict(
-            await self._http.get(f"channels/{self.id}/messages/{message_id}")
-        )
+        pass
 
     async def history(
         self,
@@ -817,31 +742,7 @@ class TextChannel(Channel):
         AsyncIterator[:class:`~pincer.objects.message.user_message.UserMessage`]
             An iterator of messages.
         """
-
-        if limit is None:
-            limit = float("inf")
-
-        while limit > 0:
-            retrieve = min(limit, 100)
-
-            raw_messages = await self._http.get(
-                f"/channels/{self.id}/messages",
-                params={
-                    "limit": retrieve,
-                    "before": before,
-                    "after": after,
-                    "around": around,
-                },
-            )
-
-            if not raw_messages:
-                break
-
-            for _message in raw_messages:
-                yield UserMessage.from_dict(_message)
-
-            before = raw_messages[-1]["id"]
-            limit -= retrieve
+        pass
 
 
 class VoiceChannel(Channel):
@@ -973,19 +874,7 @@ class Thread(Channel):
         :class:`~pincer.objects.channel.Channel`
             The created thread.
         """
-        return Channel.from_dict(
-            await self._http.post(
-                f"channels/{self.id}/threads",
-                headers={"X-Audit-Log-Reason": reason},
-                data={
-                    "name": name,
-                    "auto_archive_duration": auto_archive_duration,
-                    "type": type_,
-                    "invitable": invitable,
-                    "rate_limit_per_user": rate_limit_per_user,
-                },
-            ),
-        )
+        pass
 
     async def start_with_message(
         self,
@@ -1033,24 +922,14 @@ class Thread(Channel):
         :class:`~pincer.objects.channel.Channel`
             The created thread.
         """
-        return Channel.from_dict(
-            await self._http.post(
-                f"channels/{self.id}/messages/{message.id}/threads",
-                headers={"X-Audit-Log-Reason": reason},
-                data={
-                    "name": name,
-                    "auto_archive_duration": auto_archive_duration,
-                    "rate_limit_per_user": rate_limit_per_user,
-                },
-            )
-        )
+        pass
 
     async def join(self):
         """|coro|
         Adds the current user to a thread.
         Also requires the thread to not be archived.
         """
-        await self._http.put(f"channels/{self.id}/thread-members/@me")
+        pass
 
     async def add_member(self, user: User):
         """|coro|
@@ -1063,14 +942,14 @@ class Thread(Channel):
         user: :class:`~pincer.objects.user.User`
             The user to add to the thread.
         """
-        await self._http.put(f"channels/{self.id}/thread-members/{user.id}")
+        pass
 
     async def leave(self):
         """|coro|
         Removes the current user from a thread.
         Also requires the thread to not be archived.
         """
-        await self._http.delete(f"channels/{self.id}/thread-members/@me")
+        pass
 
     async def remove_member(self, user: User):
         """|coro|
@@ -1083,7 +962,7 @@ class Thread(Channel):
         user: :class:`~pincer.objects.user.User`
             The user to remove from the thread.
         """
-        await self._http.delete(f"channels/{self.id}/thread-members/{user.id}")
+        pass
 
     async def get_member(self, user: User) -> ThreadMember:
         """|coro|
@@ -1100,9 +979,7 @@ class Thread(Channel):
         :class:`~pincer.objects.channel.ThreadMember`
             The thread member object.
         """
-        return ThreadMember.from_dict(
-            await self._http.get(f"channels/{self.id}/thread-members/{user.id}")
-        )
+        pass
 
     def list_members(self) -> APIDataGen[ThreadMember]:
         """|coro|
@@ -1114,9 +991,7 @@ class Thread(Channel):
         AsyncIterator[:class:`~pincer.objects.channel.ThreadMember`]
             An iterator of thread members.
         """
-        return APIDataGen(
-            ThreadMember, self._http.get(f"channels/{self.id}/thread-members")
-        )
+        pass
 
 
 class PublicThread(Thread):

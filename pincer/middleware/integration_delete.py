@@ -35,11 +35,8 @@ async def integration_delete_middleware(
     Tuple[:class:`str`, :class:`~pincer.events.integration.IntegrationDeleteEvent`]
         ``on_integration_delete`` and an ``IntegrationDeleteEvent``
     """  # noqa: E501
-    return (
-        "on_integration_delete",
-        IntegrationDeleteEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return integration_delete_middleware
+    pass

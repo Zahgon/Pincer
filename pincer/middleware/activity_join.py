@@ -38,11 +38,8 @@ async def activity_join_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.activity.ActivityJoinEvent`]
         ``on_activity_join`` and an ``ActivityJoinEvent``
     """  # noqa: E501
-    return (
-        "on_activity_join",
-        ActivityJoinEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return activity_join_middleware
+    pass

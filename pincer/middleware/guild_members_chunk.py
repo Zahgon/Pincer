@@ -38,12 +38,8 @@ async def guild_member_chunk_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.guild.GuildMembersChunkEvent`]
         ``on_guild_member_chunk`` and a ``GuildMembersChunkEvent``
     """  # noqa: E501
-
-    return (
-        "on_guild_member_chunk",
-        GuildMembersChunkEvent.from_dict(payload.data),
-    )
+    pass
 
 
 def export() -> Coro:
-    return guild_member_chunk_middleware
+    pass

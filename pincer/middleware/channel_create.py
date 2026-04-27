@@ -34,14 +34,8 @@ async def channel_create_middleware(
     Tuple[:class:`str`, List[:class:`~pincer.objects.guild.channel.Channel`]]
         ``on_channel_creation`` and a channel.
     """
-
-    channel: Channel = Channel.from_dict(payload.data)
-
-    self.guilds[channel.guild_id].channels.append(channel)
-    self.channels[channel.id] = channel
-
-    return "on_channel_creation", channel
+    pass
 
 
 def export():
-    return channel_create_middleware
+    pass

@@ -38,10 +38,8 @@ def error_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.error.DiscordError`]
         ``on_error`` and a ``DiscordError``
     """
-    # noqa: E501
-
-    return ("on_error", DiscordError.from_dict(payload.data))
+    pass
 
 
 def export() -> Coro:
-    return error_middleware
+    pass

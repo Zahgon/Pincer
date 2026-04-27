@@ -57,7 +57,7 @@ class MessageContext:
 
     @property
     def guild(self):
-        return self._client.guilds[self.channel_id]
+        pass
 
     async def ack(self, flags: InteractionFlags = None):
         """|coro|
@@ -69,7 +69,7 @@ class MessageContext:
         flags :class:`~pincer.objects.app.interaction_flags.InteractionFlags`
             The flags which must be applied to the reply. |default| :data:`None`
         """
-        await self.interaction.ack(flags)
+        pass
 
     async def deferred_update_ack(self, flags: InteractionFlags = None):
         """|coro|
@@ -81,7 +81,7 @@ class MessageContext:
         flags :class:`~pincer.objects.app.interaction_flags.InteractionFlags`
             The flags which must be applied to the reply. |default| :data:`None`
         """  # noqa: E501
-        await self.interaction.deferred_update_ack(flags)
+        pass
 
     async def reply(self, message: MessageConvertable):
         """|coro|
@@ -93,7 +93,7 @@ class MessageContext:
         message :class:`~pincer.utils.convert_message.MessageConvertable`
             The response message!
         """
-        await self.interaction.reply(message)
+        pass
 
     async def update(self, message: MessageConvertable):
         """|coro|
@@ -117,7 +117,7 @@ class MessageContext:
         message :class:`~pincer.utils.convert_message.MessageConvertable`
             The message to send.
         """
-        return await self.interaction.followup(message)
+        pass
 
     async def send(self, message: MessageConvertable) -> UserMessage:
         """|coro|
@@ -141,8 +141,4 @@ class MessageContext:
         :class:`~pincer.objects.message.user_message.UserMessage`
             The message that was sent.
         """
-        if self.interaction.has_replied:
-            return await self.followup(message)
-
-        await self.reply(message)
-        return await self.interaction.response()
+        pass

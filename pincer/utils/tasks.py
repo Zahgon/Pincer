@@ -93,33 +93,7 @@ class TaskScheduler:
         TaskInvalidDelay:
             The delay is 0 or negative.
         """
-
-        def decorator(func: Coro) -> Task:
-            if not iscoroutinefunction(func):
-                raise TaskIsNotCoroutine(
-                    f"Task `{func.__name__}` is not a coroutine, "
-                    "which is required for tasks."
-                )
-
-            delay = timedelta(
-                days=days,
-                weeks=weeks,
-                hours=hours,
-                minutes=minutes,
-                seconds=seconds,
-                microseconds=microseconds,
-                milliseconds=milliseconds,
-            ).total_seconds()
-
-            if delay <= 0:
-                raise TaskInvalidDelay(
-                    f"Task `{func.__name__}` has a delay of {delay} seconds, "
-                    "which is invalid. Delay must be greater than zero."
-                )
-
-            return Task(self, func, delay)
-
-        return decorator
+        pass
 
     def register(self, task: Task):
         """Register a task.
@@ -128,17 +102,11 @@ class TaskScheduler:
         task : :class:`~pincer.utils.tasks.Task`
             The task to register.
         """
-        self.tasks.add(task)
-        self.__execute(task)
+        pass
 
     def __execute(self, task: Task):
         """Execute a task."""
-        coro = task.coro(self.client) if task.client_required else task.coro()
-        # Execute the coroutine
-        asyncio.ensure_future(coro)
-
-        # Schedule the coroutine's next execution
-        task._handle = self._loop.call_later(task.delay, self.__execute, task)
+        pass
 
     def close(self):
         """Gracefully stops any running task."""
@@ -180,23 +148,18 @@ class Task:
     @property
     def cancelled(self):
         """:class:`bool`: Check if the task has been cancelled or not."""
-        return self.running and self._handle.cancelled()
+        pass
 
     @property
     def running(self):
         """:class:`bool`: Check if the task is running."""
-        return self._handle is not None
+        pass
 
     def start(self):
         """Register the task in the TaskScheduler and start
         the execution of the task.
         """
-        if self.running:
-            raise TaskAlreadyRunning(
-                f"Task `{self.coro.__name__}` is already running.", self
-            )
-
-        self._scheduler.register(self)
+        pass
 
     def cancel(self):
         """Cancel the task."""
@@ -218,4 +181,4 @@ class Task:
         -------
 
         """
-        return self._client_required
+        pass

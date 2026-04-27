@@ -67,7 +67,7 @@ class Color:
         Tuple[:class:`int`, :class:`int` :class:`int`]
             Tuple value for rgb.
         """
-        return self.r, self.g, self.b
+        pass
 
     @property
     def hex(self):
@@ -77,4 +77,4 @@ class Color:
         str
             Str value for hex.
         """
-        return f"{self.r:02x}{self.g:02x}{self.b:02x}"
+        pass

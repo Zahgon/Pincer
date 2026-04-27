@@ -57,14 +57,7 @@ class CogManager:
         cog : Type[:class:`~pincer.cog.Cog`]
             The cog to load.
         """
-        if cog in ChatCommandHandler.managers:
-            raise CogAlreadyExists(
-                f"Cog `{cog}` is trying to be loaded but already exists."
-            )
-
-        cog_manager = cog(self)
-
-        ChatCommandHandler.managers.append(cog_manager)
+        pass
 
     def load_cogs(self, *cogs: Type[Cog]):
         """
@@ -75,8 +68,7 @@ class CogManager:
         \\*cogs : Type[:class:`~pincer.cog.Cog`]
             A list of cogs to load.
         """
-        for cog in cogs:
-            self.load_cog(cog)
+        pass
 
     def load_module(self, module: ModuleType):
         """Loads the cogs from a module recursively.
@@ -86,35 +78,11 @@ class CogManager:
         module : :class:`~types.ModuleType`
             The module to load.
         """
-        for item in vars(module).values():
-            if isinstance(item, ModuleType):
-                self.load_module(item)
-            elif item is not Cog and isclass(item) and issubclass(item, Cog):
-                self.load_cog(item)
+        pass
 
     def reload_cogs(self):
         """Reloads all of the loaded cogs"""
-
-        modules = []
-
-        for cog in self.cogs:
-            cog.unassign()
-
-            mod = import_module(type(cog).__module__)
-            if mod not in modules:
-                modules.append(mod)
-
-        for mod in modules:
-            reload(mod)
-
-        for cog in self.cogs:
-            for mod in modules:
-                cog = getattr(mod, type(cog).__name__, None)
-                if cog:
-                    self.load_cog(cog)
-
-        ChatCommandHandler.has_been_initialized = False
-        ensure_future(ChatCommandHandler(self).initialize())
+        pass
 
     @property
     def cogs(self) -> List[Cog]:
@@ -127,11 +95,7 @@ class CogManager:
         List[:class:`~pincer.cog.Cog`]
             The list of cogs
         """
-        return [
-            manager
-            for manager in ChatCommandHandler.managers
-            if isinstance(manager, Cog)
-        ]
+        pass
 
 
 class Cog(Interactable):
@@ -156,4 +120,4 @@ class Cog(Interactable):
         str
             A unique name for this cog.
         """
-        return f"{cls.__module__}.{cls.__name__}"
+        pass

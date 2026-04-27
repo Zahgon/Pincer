@@ -36,13 +36,8 @@ async def guild_create_middleware(
 
         ``on_guild_create`` and a ``Guild``
     """
-    guild = Guild.from_dict(payload.data)
-    self.guilds[guild.id] = guild
-    for channel in guild.channels:
-        self.channels[channel.id] = channel
-
-    return "on_guild_create", guild
+    pass
 
 
 def export():
-    return guild_create_middleware
+    pass

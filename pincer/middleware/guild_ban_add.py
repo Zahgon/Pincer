@@ -35,9 +35,8 @@ async def guild_ban_add_middleware(
     Tuple[:class:`str`, :class:`~pincer.objects.events.guild.GuildBaAddEvent`]
         ``on_guild_ban_add_update`` and a ``GuildBanAddEvent``
     """
-
-    return ("on_guild_ban_add", GuildBanAddEvent.from_dict(payload.data))
+    pass
 
 
 def export() -> Coro:
-    return guild_ban_add_middleware
+    pass

@@ -132,16 +132,12 @@ class User(APIObject):
         """APINullable[:class:`~pincer.objects.user.user.PremiumTypes`]: The
         user their premium type in a usable enum.
         """
-        return (
-            MISSING
-            if self.premium_type is MISSING
-            else PremiumTypes(self.premium_type)
-        )
+        pass
 
     @property
     def mention(self) -> str:
         """:class:`str`: The user's mention string."""
-        return f"<@!{self.id}>"
+        pass
 
     def get_avatar_url(self, size: int = 512, ext: str = "png") -> str:
         """
@@ -156,10 +152,7 @@ class User(APIObject):
         -------
         :class:`str`: Returns the url of the user's avatar.
         """
-        return (
-            f"https://cdn.discordapp.com/avatars/{self.id}/{self.avatar}.{ext}"
-            f"?size={size}"
-        )
+        pass
 
     async def get_avatar(self, size: int = 512, ext: str = "png") -> Image:
         """|Coro|
@@ -177,17 +170,7 @@ class User(APIObject):
         :class: Image
             The user's avatar as a Pillow image.
         """
-        if not PILLOW_IMPORT:
-            raise ModuleNotFoundError(
-                "The `Pillow` library is required for sending and converting "
-                "pillow images,"
-            )
-
-        async with ClientSession().get(
-            url=self.get_avatar_url(size, ext)
-        ) as resp:
-            avatar = io.BytesIO(await resp.read())
-            return Image.open(avatar).convert("RGBA")
+        pass
 
     def __str__(self):
         # TODO: fix docs
@@ -213,8 +196,7 @@ class User(APIObject):
         -------
 
         """
-        data = await client.http.get(f"users/{user_id}")
-        return cls.from_dict(data)
+        pass
 
     async def get_dm_channel(self) -> channel.Channel:
         """
@@ -223,11 +205,7 @@ class User(APIObject):
         :class:`~pincer.objects.guild.channel.Channel`
             DM channel for this user.
         """
-        return channel.Channel.from_dict(
-            await self._http.post(
-                "/users/@me/channels", data={"recipient_id": self.id}
-            )
-        )
+        pass
 
     async def send(self, message: MessageConvertable) -> UserMessage:
         """
@@ -238,5 +216,4 @@ class User(APIObject):
         message : :class:`~pincer.utils.convert_message.MessageConvertable`
             Message to be sent to the user.
         """
-        _channel = await self.get_dm_channel()
-        return await _channel.send(message)
+        pass

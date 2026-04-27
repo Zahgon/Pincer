@@ -33,7 +33,7 @@ def _field_size(_field: str) -> int:
     int
         The length of the field without white space.
     """
-    return 0 if _field == MISSING else len(_field.strip())
+    pass
 
 
 def _is_valid_url(url: str) -> bool:
@@ -51,13 +51,7 @@ def _is_valid_url(url: str) -> bool:
     bool
         Whether the provided url is valid.
     """
-    stmt = (
-        r"(http[s]|attachment)"
-        r"?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(\),]|"
-        r"(?:%[0-9a-fA-F][0-9a-fA-F]))+"
-    )
-
-    return bool(match(stmt, url))
+    pass
 
 
 def _check_if_valid_url(url: str):
@@ -70,10 +64,7 @@ def _check_if_valid_url(url: str):
         (which means that it was malformed or didn't match the http/attachment
         protocol).
     """
-    if not _is_valid_url(url):
-        raise InvalidUrlError(
-            "Url was malformed or wasn't of protocol http(s)/attachment."
-        )
+    pass
 
 
 @dataclass(repr=False)
@@ -335,9 +326,7 @@ class Embed(APIObject):
         :class:`~pincer.objects.message.embed.Embed`
             The new embed object.
         """
-        self.timestamp = time.isoformat()
-
-        return self
+        pass
 
     def set_author(
         self,
@@ -366,12 +355,7 @@ class Embed(APIObject):
         :class:`~pincer.objects.message.embed.Embed`
             The new embed object.
         """
-
-        self.author = EmbedAuthor(
-            icon_url=icon_url, name=name, proxy_icon_url=proxy_icon_url, url=url
-        )
-
-        return self
+        pass
 
     def set_image(
         self,
@@ -457,11 +441,7 @@ class Embed(APIObject):
         :class:`~pincer.objects.message.embed.Embed`
             The new embed object.
         """
-        self.footer = EmbedFooter(
-            text=text, icon_url=icon_url, proxy_icon_url=proxy_icon_url
-        )
-
-        return self
+        pass
 
     def add_field(
         self, name: str, value: str, inline: APINullable[bool] = MISSING
@@ -529,20 +509,4 @@ class Embed(APIObject):
         :class:`~pincer.objects.message.embed.Embed`
             The new embed object.
         """
-
-        if isinstance(field_list, dict):
-            field_list: Iterable[Iterable[Any, Any]] = field_list.items()
-
-        for field_name, field_value in field_list:
-            val = (
-                map_values(field_value)
-                if not isinstance(field_value, tuple)
-                else map_values(*field_value)
-            )
-
-            if checks(val):
-                self.add_field(
-                    name=map_title(field_name), value=val, inline=inline
-                )
-
-        return self
+        pass

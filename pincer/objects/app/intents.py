@@ -74,4 +74,4 @@ class Intents(IntFlag):
         :class:`~pincer.objects.app.intents.Intents`:
         Method of all intents
         """
-        return cls(sum(cls))
+        pass
